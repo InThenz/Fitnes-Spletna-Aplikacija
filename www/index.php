@@ -36,6 +36,36 @@ $stmtVaje->execute([$id_uporabnik]);
 
 $vaje = $stmtVaje->fetchAll(PDO::FETCH_ASSOC);
 
+
+
+
+// Število vaj
+$stmt = $pdo->prepare(
+    "SELECT COUNT(*) FROM vaja WHERE id_uporabnik = ?"
+);
+$stmt->execute([$id_uporabnik]);
+$steviloVaj = (int)$stmt->fetchColumn();
+
+// Število zabeleženih treningov
+$stmt = $pdo->prepare(
+    "SELECT COUNT(*) FROM zapis_vaje WHERE id_uporabnik = ?"
+);
+$stmt->execute([$id_uporabnik]);
+$steviloTreningov = (int)$stmt->fetchColumn();
+
+// Zadnji zabeleženi trening
+$stmt = $pdo->prepare("
+    SELECT v.ime_vaje, z.datum
+    FROM zapis_vaje z
+    JOIN vaja v ON z.id_vaja = v.id_vaja
+    WHERE z.id_uporabnik = ?
+    ORDER BY z.datum DESC, z.id_zapis DESC
+    LIMIT 1
+");
+$stmt->execute([$id_uporabnik]);
+$zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
+
+
 ?>
 
 <!DOCTYPE html>
@@ -46,45 +76,13 @@ $vaje = $stmtVaje->fetchAll(PDO::FETCH_ASSOC);
     <title>Fitnes zapisnik</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script src="tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
-        
-    <header class="container mt-4">
-        <div class="d-flex justify-content-between align-items-center">
-
-            <h1 class="text-primary">ZAPISNIK</h1>
-
-            <div class="d-flex gap-2">
-
-            <button type="button"
-                id="gumbTema"
-                class="btn btn-outline-secondary">
-                🌙 Temni način
-            </button>
-
-                <?php if ($jeAdmin): ?>
-                    <a href="admin.php" class="btn btn-outline-primary">
-                        Administracija
-                    </a>
-                <?php endif; ?>
-
-                <form action="odjava.php" method="POST">
-
-                    <input type="hidden"
-                        name="csrf_token"
-                        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
-                    <button type="submit" class="btn btn-outline-danger">
-                        Odjava
-                    </button>
-                </form>
-
-            </div>
-        </div>
-    </header>
-
+<?php require __DIR__ . "/navbar.php"; ?>
 
     <main class="container mt-4">
         <?php if (!empty($_SESSION["uspesno_shranjeno"])): ?>
@@ -117,13 +115,59 @@ $vaje = $stmtVaje->fetchAll(PDO::FETCH_ASSOC);
             <?php unset($_SESSION["uspesno_urejeno"]); ?>
         <?php endif; ?>
 
+        
+<h4 class="mb-4">Pregled aktivnosti</h4>
+
+<div class="row g-3 mb-4">
+
+    <!-- Število vaj -->
+    <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <p class="text-body-secondary mb-2">Moje vaje</p>
+                <h2 class="mb-0"><?= $steviloVaj ?></h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Število treningov -->
+    <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <p class="text-body-secondary mb-2">Treningi</p>
+                <h2 class="mb-0"><?= $steviloTreningov ?></h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zadnji trening -->
+    <div class="col-12 col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <p class="text-body-secondary mb-2">Zadnji trening</p>
+
+                <?php if ($zadnjiTrening): ?>
+                    <h5>
+                        <?= htmlspecialchars($zadnjiTrening["ime_vaje"]) ?>
+                    </h5>
+                    <small class="text-body-secondary">
+                        <?= date("d. m. Y", strtotime($zadnjiTrening["datum"])) ?>
+                    </small>
+                <?php else: ?>
+                    <p class="mb-0">Še ni zabeleženih treningov.</p>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
+</div>
 
 
         <section>
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2>Moje vaje</h2>
 
-                <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#dodajVajo">
+                <button class="btn" type="button" data-bs-toggle="collapse" data-bs-target="#dodajVajo">
                     + Dodaj vajo
                 </button>
             </div>
@@ -282,7 +326,7 @@ $grafTeze = array_map(
                             rows="3"></textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn">
                     Shrani trening
                 </button>
 
@@ -298,7 +342,7 @@ $grafTeze = array_map(
             </p>
 
         <?php else: ?>
-            <div class="table-responsive">
+            <div class="table-responsive align-middle">
                 <table class="table table-striped">
                     <thead>
                         <tr>

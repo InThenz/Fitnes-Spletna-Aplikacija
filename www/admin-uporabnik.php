@@ -62,6 +62,8 @@ $stmt = $pdo->prepare(
 );
 $stmt->execute([$id, $id]);
 $treningi = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$jeAdmin = true;
 ?>
 
 
@@ -73,9 +75,12 @@ $treningi = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Podrobnosti uporabnika</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script src="tema.js"></script>
 </head>
 <body>
+
+<?php require __DIR__ . "/navbar.php"; ?>
 
 <main class="container mt-4">
 
@@ -101,22 +106,24 @@ $treningi = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <h3>Vaje uporabnika</h3>
 
-    <table class="table table-striped mb-4">
-        <thead>
-            <tr>
-                <th>Ime vaje</th>
-                <th>Mišična skupina</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($vaje as $vaja): ?>
+    <div class="table-responsive mb-4">
+        <table class="table table-striped align-middle">
+            <thead>
                 <tr>
-                    <td><?= htmlspecialchars($vaja["ime_vaje"]) ?></td>
-                    <td><?= htmlspecialchars($vaja["misicna_skupina"]) ?></td>
+                    <th>Ime vaje</th>
+                    <th>Mišična skupina</th>
                 </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <?php foreach ($vaje as $vaja): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($vaja["ime_vaje"]) ?></td>
+                        <td><?= htmlspecialchars($vaja["misicna_skupina"]) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 
     <?php if (empty($vaje)): ?>
         <p>Uporabnik še nima ustvarjenih vaj.</p>
@@ -125,7 +132,7 @@ $treningi = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <h3>Zgodovina treningov</h3>
 
     <div class="table-responsive">
-        <table class="table table-striped">
+        <table class="table table-striped align-middle">
             <thead>
                 <tr>
                     <th>Vaja</th>
@@ -152,6 +159,8 @@ $treningi = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php endif; ?>
 
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,74 @@
+
+/* Osnovni izgled */
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bs-tertiary-bg);
+}
+
+
+.navbar {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar .btn {
+    font-size: 0.9rem;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+}
+
+
+/* Glavna vsebina */
+main {
+    padding-bottom: 3rem;
+}
+
+/* Kartice vaj */
+.accordion-item {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px !important;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background-color: var(--bs-body-bg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
+}
+
+/* Accordion gumbi */
+.accordion-button {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    font-weight: 500;
+    padding: 1.15rem;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    box-shadow: none;
+}
+
+/* Obrazci */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+}
+
+/* Gumbi */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* Grafi */
+.card {
+    border-radius: 12px;
+    border-color: var(--bs-border-color);
+}

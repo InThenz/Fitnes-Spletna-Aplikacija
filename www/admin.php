@@ -24,6 +24,8 @@ if ($vloga !== "admin") {
     exit("Nimaš dovoljenja za dostop do administratorske plošče.");
 }
 
+$jeAdmin = true;
+
 // Pridobimo vse uporabnike in njihovo statistiko
 $sql = "SELECT
             u.id_uporabnik,
@@ -64,9 +66,12 @@ $steviloTreningov = array_sum(
     <title>Administracija | Fitnes zapisnik</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script src="tema.js"></script>
 </head>
 <body>
+
+<?php require __DIR__ . "/navbar.php"; ?>
 
 <main class="container mt-4">
 
@@ -146,6 +151,8 @@ $steviloTreningov = array_sum(
     </div>
 
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
