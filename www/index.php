@@ -26,15 +26,40 @@ $jeAdmin = $stmtAdmin->fetchColumn() === "admin";
 // SELECT vse iz VAJA
 $id_uporabnik = (int)$_SESSION["id_uporabnik"];
 
-$stmtVaje = $pdo->prepare(
-    "SELECT * FROM vaja
-     WHERE id_uporabnik = ?
-     ORDER BY ime_vaje"
+
+$iskanje = trim(
+    is_string($_GET["iskanje"] ?? null) ? $_GET["iskanje"] : ""
 );
 
-$stmtVaje->execute([$id_uporabnik]);
+$razvrsti = $_GET["razvrsti"] ?? "ime_asc";
 
-$vaje = $stmtVaje->fetchAll(PDO::FETCH_ASSOC);
+// Dovoljene možnosti sortiranja
+$moznosti = [
+    "ime_asc" => "ime_vaje ASC",
+    "ime_desc" => "ime_vaje DESC",
+    "skupina_asc" => "misicna_skupina ASC",
+    "skupina_desc" => "misicna_skupina DESC"
+];
+
+$orderBy = $moznosti[$razvrsti] ?? $moznosti["ime_asc"];
+
+// Iskanje po imenu vaje ali mišični skupini
+$stmt = $pdo->prepare("
+    SELECT *
+    FROM vaja
+    WHERE id_uporabnik = ?
+      AND (ime_vaje LIKE ? OR misicna_skupina LIKE ?)
+    ORDER BY $orderBy
+");
+
+$stmt->execute([
+    $id_uporabnik,
+    "%$iskanje%",
+    "%$iskanje%"
+]);
+
+$vaje = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 
 
 
@@ -235,6 +260,48 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 </div>
             </div>
 
+
+
+<form id="obrazecIskanje" method="GET" action="index.php" class="row g-2 mb-4">
+    <div class="col-md-8">
+        <input
+            type="search"
+            name="iskanje"
+            class="form-control"
+            placeholder="Išči po vaji ali mišični skupini..."
+            aria-label="Iskanje vaj"
+            value="<?= htmlspecialchars($iskanje, ENT_QUOTES, 'UTF-8') ?>"
+        >
+    </div>
+
+    <div class="col-md-3">
+        <select name="razvrsti" class="form-select" aria-label="Razvrščanje vaj">
+            <option value="ime_asc" <?= $razvrsti === "ime_asc" ? "selected" : "" ?>>
+                Ime A–Ž
+            </option>
+
+            <option value="ime_desc" <?= $razvrsti === "ime_desc" ? "selected" : "" ?>>
+                Ime Ž–A
+            </option>
+
+            <option value="skupina_asc" <?= $razvrsti === "skupina_asc" ? "selected" : "" ?>>
+                Skupina A–Ž
+            </option>
+
+            <option value="skupina_desc" <?= $razvrsti === "skupina_desc" ? "selected" : "" ?>>
+                Skupina Ž–A
+            </option>
+        </select>
+    </div>
+
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-primary w-100">
+            Išči
+        </button>
+    </div>
+
+</form>
+   <         
             
 <div class="accordion mb-4" id="dinamicneVaje">
 
@@ -259,7 +326,7 @@ $grafTeze = array_map(
 
 ?>
 
-                <div class="accordion-item">
+                <div class="accordion-item" data-id-vaja="<?= (int)$vaja['id_vaja'] ?>">
 
                     <h3 class="accordion-header">
                         <button class="accordion-button collapsed"
@@ -500,6 +567,6 @@ $grafTeze = array_map(
 
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
+    <script src="iskanje.js"></script>
 </body>
 </html>
