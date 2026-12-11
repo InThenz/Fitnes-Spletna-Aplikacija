@@ -107,6 +107,8 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 </head>
 <body>
 
+
+
 <?php require __DIR__ . "/navbar.php"; ?>
 
     <main class="container mt-4">
@@ -139,6 +141,22 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <?php unset($_SESSION["uspesno_urejeno"]); ?>
         <?php endif; ?>
+
+
+<?php if (!empty($_SESSION["uspesno_vaja_urejena"])): ?>
+    <div class="alert alert-success" role="alert">
+        Vaja je bila uspešno posodobljena!
+    </div>
+    <?php unset($_SESSION["uspesno_vaja_urejena"]); ?>
+<?php endif; ?>
+
+<?php if (!empty($_SESSION["uspesno_vaja_izbrisana"])): ?>
+    <div class="alert alert-success" role="alert">
+        Vaja je bila uspešno izbrisana!
+    </div>
+    <?php unset($_SESSION["uspesno_vaja_izbrisana"]); ?>
+<?php endif; ?>
+
 
         
 <h4 class="mb-4">Pregled aktivnosti</h4>
@@ -300,8 +318,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
         </button>
     </div>
 
-</form>
-   <         
+</form>        
             
 <div class="accordion mb-4" id="dinamicneVaje">
 
@@ -309,20 +326,18 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
         <?php
         $stmtZapisi = $pdo->prepare(
-            "SELECT id_zapis, datum, teza_kg, opis
-            FROM zapis_vaje
-            WHERE id_uporabnik = ? AND id_vaja = ?
-            ORDER BY datum DESC, id_zapis DESC"
+    "SELECT id_zapis, datum, teza_kg, opis
+     FROM zapis_vaje
+     WHERE id_uporabnik = ? AND id_vaja = ?
+     ORDER BY datum DESC, id_zapis DESC"
 );
 
-$stmtZapisi->execute([$id_uporabnik, $vaja["id_vaja"]]);
+$stmtZapisi->execute([
+    $id_uporabnik,
+    $vaja["id_vaja"]
+]);
+
 $zgodovina = $stmtZapisi->fetchAll(PDO::FETCH_ASSOC);
-$grafZgodovina = array_reverse($zgodovina);
-$grafDatumi = array_column($grafZgodovina, "datum");
-$grafTeze = array_map(
-    "floatval",
-    array_column($grafZgodovina, "teza_kg")
-);
 
 ?>
 
@@ -347,6 +362,92 @@ $grafTeze = array_map(
 
                         
         <div class="accordion-body">
+
+
+<!-- Upravljanje posamezne vaje -->
+<div class="d-flex gap-2 flex-wrap mb-3">
+
+    <button type="button"
+            class="btn btn-outline-secondary btn-sm"
+            data-bs-toggle="collapse"
+            data-bs-target="#urediVajo<?= (int)$vaja['id_vaja'] ?>">
+        Uredi vajo
+    </button>
+
+    <form action="izbrisi-vajo.php"
+          method="POST"
+          onsubmit="return confirm('Ali res želiš izbrisati to vajo?');">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+
+        <input type="hidden"
+               name="id_vaja"
+               value="<?= (int)$vaja['id_vaja'] ?>">
+
+        <button type="submit"
+                class="btn btn-outline-danger btn-sm"
+                <?= !empty($zgodovina) ? "disabled" : "" ?>>
+            Izbriši vajo
+        </button>
+    </form>
+
+</div>
+
+<?php if (!empty($zgodovina)): ?>
+    <p class="text-body-secondary small">
+        Vajo lahko izbrišeš, ko nima več zabeleženih treningov.
+    </p>
+<?php endif; ?>
+
+<!-- Obrazec za urejanje vaje -->
+<div class="collapse mb-3"
+     id="urediVajo<?= (int)$vaja['id_vaja'] ?>">
+
+    <form action="uredi-vajo.php" method="POST"
+          class="border rounded p-3">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+
+        <input type="hidden"
+               name="id_vaja"
+               value="<?= (int)$vaja['id_vaja'] ?>">
+
+        <div class="mb-3">
+            <label class="form-label">Ime vaje</label>
+            <input type="text"
+                   name="ime_vaje"
+                   class="form-control"
+                   value="<?= htmlspecialchars($vaja['ime_vaje'], ENT_QUOTES, 'UTF-8') ?>"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mišična skupina</label>
+            <input type="text"
+                   name="misicna_skupina"
+                   class="form-control"
+                   value="<?= htmlspecialchars($vaja['misicna_skupina'], ENT_QUOTES, 'UTF-8') ?>"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Opis</label>
+            <textarea name="opis_vaje"
+                      class="form-control"
+                      rows="3"><?= htmlspecialchars($vaja['opis_vaje'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Shrani spremembe
+        </button>
+
+    </form>
+</div>
+
 
             <p>
                 <strong>Mišična skupina:</strong>
@@ -514,52 +615,35 @@ $grafTeze = array_map(
 
         <?php if (!empty($zgodovina)): ?>
 
-            <h5 class="mt-4">Graf napredka</h5>
+    <h5 class="mt-4">Graf napredka</h5>
 
-            <div class="card p-3 mb-4">
-                <canvas id="grafVaja<?= (int)$vaja['id_vaja'] ?>"></canvas>
-            </div>
+    <div class="card p-3 mb-4">
 
-            <script>
-                new Chart(
-                    document.getElementById("grafVaja<?= (int)$vaja['id_vaja'] ?>"),
-                    {
-                        type: "line",
-                        data: {
-                            labels: <?= json_encode($grafDatumi) ?>,
-                            datasets: [{
-                                label: "Teža (kg)",
-                                data: <?= json_encode($grafTeze) ?>,
-                                borderColor: "#0d6efd",
-                                backgroundColor: "rgba(13, 110, 253, 0.1)",
-                                borderWidth: 2,
-                                tension: 0.3,
-                                pointRadius: 5,
-                                fill: true
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            scales: {
-                                y: {
-                                    beginAtZero: false
-                                }
-                            }
-                        }
-                    }
-                );
-            </script>
+        <canvas
+            id="grafVaja<?= (int)$vaja['id_vaja'] ?>"
+            data-id-vaja="<?= (int)$vaja['id_vaja'] ?>"
+            role="img"
+            aria-label="Graf napredka pri vaji <?= htmlspecialchars($vaja['ime_vaje'], ENT_QUOTES, 'UTF-8') ?>">
+        </canvas>
 
-        <?php endif; ?>
-        </div>
+        <p class="graf-status small text-body-secondary"
+           role="status"
+           aria-live="polite">
+        </p>
 
+    </div> <!-- Konec kartice z grafom -->
 
-            </div>
+<?php endif; ?>
 
-        </div>
+</div> <!-- Konec accordion-body -->
 
-    <?php endforeach; ?>
+</div> <!-- Konec accordion-collapse -->
 
+</div> <!-- Konec accordion-item -->
+
+<?php endforeach; ?>
+
+</div> <!-- Konec dinamicneVaje -->
 </div>
 
 </section>
@@ -568,5 +652,6 @@ $grafTeze = array_map(
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="iskanje.js"></script>
+    <script src="grafi.js"></script>
 </body>
 </html>
