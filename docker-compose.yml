@@ -1,11 +1,14 @@
 services:
 
   spletni-streznik:
-    build: # Namesto uporabe obstoječe Docker slike, bomo sliko zgradili na podlagi spodnjih navodil, kjer bomo osnovni sliki php:apache dodali še razširitve za povezovanje s podatkovno bazo
+    
+    build:
       context: .
       dockerfile_inline: |
-          FROM php:apache
-          RUN docker-php-ext-install pdo pdo_mysql 
+        FROM php:8.4-apache
+        RUN apt-get update && apt-get install -y unzip && docker-php-ext-install pdo_mysql && rm -rf /var/lib/apt/lists/*
+        COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
     restart: unless-stopped # Omogoča, da se zabojnik ponovno zažene v primeru napake, razen če ga uporabnik ročno ustavi
     ports:
       - "8000:80" # Poveže notranja vrata 80 (Apache privzeta vrata) na zunanja vrata 8000, kar omogoča dostop do spletne strani preko brskalnika na http://localhost:8000. Predpona "127.0.0.1" spletni strežnik zaščiti, da se nanj ni možno povezati iz kakšne druge naprave na omrežju, na katerega je računalnik priklopljen

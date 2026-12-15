@@ -74,3 +74,68 @@ main {
 }
 
 
+/* Monkeytype-inspired Dark Mode */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #303030;
+    --bs-tertiary-bg: #303030;
+    --bs-secondary-bg: #262626;
+
+    --bs-body-color: #d1d0c5;
+    --bs-secondary-color: #8b8b88;
+    --bs-secondary-color-rgb: 139, 139, 136;
+
+    --bs-border-color: #454545;
+    --bs-primary: #ff8015;
+}
+
+/* Kartice in accordion */
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .accordion-item,
+[data-bs-theme="dark"] .accordion-button,
+[data-bs-theme="dark"] .accordion-body {
+    background-color: #262626;
+    color: #d1d0c5;
+    border-color: #454545;
+}
+
+/* Odprti accordion */
+[data-bs-theme="dark"] .accordion-button:not(.collapsed) {
+    background-color: #292929;
+    color: #ff8015;
+    box-shadow: none;
+}
+
+/* Vnosna polja */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+    background-color: #292929;
+    color: #d1d0c5;
+    border-color: #454545;
+}
+
+/* Glavni gumbi */
+[data-bs-theme="dark"] .btn-primary {
+    --bs-btn-bg: #ff8015;
+    --bs-btn-border-color: #ff8015;
+    --bs-btn-color: #262626;
+
+    --bs-btn-hover-bg: #e9710b;
+    --bs-btn-hover-border-color: #e9710b;
+    --bs-btn-hover-color: #262626;
+
+    --bs-btn-active-bg: #d96700;
+    --bs-btn-active-border-color: #d96700;
+    --bs-btn-active-color: #262626;
+}
+
+/* Fokus pri uporabi tipkovnice */
+[data-bs-theme="dark"] :focus-visible {
+    outline-color: #ff8015;
+}
+
+
+.quote-api {
+    font-style: italic;
+    font-family: verimont;
+}
+

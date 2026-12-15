@@ -159,7 +159,13 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
 
         
-<h4 class="mb-4">Pregled aktivnosti</h4>
+<div class="d-flex justify-content-between align-items-center gap-2 mb-4">
+    <h4 class="mb-0">Pregled aktivnosti</h4>
+
+    <a href="porocilo-pdf.php" class="btn btn-outline-primary">
+        Prenesi PDF
+    </a>
+</div>
 
 <div class="row g-3 mb-4">
 
@@ -470,34 +476,50 @@ $zgodovina = $stmtZapisi->fetchAll(PDO::FETCH_ASSOC);
                     value="<?= (int)$vaja['id_vaja'] ?>">
 
                 <div class="mb-3">
-                    <label class="form-label">Datum treninga</label>
-                    <input type="date"
-                        name="datum"
-                        class="form-control"
-                        required>
-                </div>
+        <label for="datumVaja<?= (int)$vaja['id_vaja'] ?>"
+               class="form-label">
+            Datum treninga
+        </label>
 
-                <div class="mb-3">
-                    <label class="form-label">Teža (kg)</label>
-                    <input type="number"
-                        name="teza"
-                        class="form-control"
-                        min="0"
-                        step="0.5"
-                        required>
-                </div>
+        <input type="date"
+               id="datumVaja<?= (int)$vaja['id_vaja'] ?>"
+               name="datum"
+               class="form-control"
+               required>
+    </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Opis (neobvezno)</label>
-                    <textarea name="opis"
-                            class="form-control"
-                            rows="3"></textarea>
-                </div>
+    <!-- Teža -->
+    <div class="mb-3">
+        <label for="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
+               class="form-label">
+            Teža (kg)
+        </label>
 
-                <button type="submit" class="btn">
-                    Shrani trening
-                </button>
+        <input type="number"
+               id="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
+               name="teza"
+               class="form-control"
+               min="0"
+               step="0.5"
+               required>
+    </div>
 
+    <!-- Opis -->
+    <div class="mb-3">
+        <label for="opisVaja<?= (int)$vaja['id_vaja'] ?>"
+               class="form-label">
+            Opis (neobvezno)
+        </label>
+
+        <textarea id="opisVaja<?= (int)$vaja['id_vaja'] ?>"
+                  name="opis"
+                  class="form-control"
+                  rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn-outline-primary">
+        Shrani trening
+    </button>
             </form>
 
             

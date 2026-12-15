@@ -16,6 +16,7 @@ if (empty($_SESSION["csrf_token"])) {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="tema.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
