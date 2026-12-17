@@ -101,7 +101,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
     <title>Fitnes zapisnik</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <script src="tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 </head>
@@ -160,7 +160,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
         
 <div class="d-flex justify-content-between align-items-center gap-2 mb-4">
-    <h4 class="mb-0">Pregled aktivnosti</h4>
+    <h1 class="h4 mb-0">Pregled aktivnosti</h1>
 
     <a href="porocilo-pdf.php" class="btn btn-outline-primary">
         Prenesi PDF
@@ -216,7 +216,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2>Moje vaje</h2>
 
-                <button class="btn" type="button" data-bs-toggle="collapse" data-bs-target="#dodajVajo">
+                <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#dodajVajo">
                     + Dodaj vajo
                 </button>
             </div>

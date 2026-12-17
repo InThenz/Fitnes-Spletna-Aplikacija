@@ -81,8 +81,8 @@ main {
     --bs-secondary-bg: #262626;
 
     --bs-body-color: #d1d0c5;
-    --bs-secondary-color: #8b8b88;
-    --bs-secondary-color-rgb: 139, 139, 136;
+    --bs-secondary-color: #b5b5b2;
+    --bs-secondary-color-rgb: 181, 181, 178;
 
     --bs-border-color: #454545;
     --bs-primary: #ff8015;
@@ -137,5 +137,21 @@ main {
 .quote-api {
     font-style: italic;
     font-family: verimont;
+}
+
+
+
+/* Kontrast gumbov v temni temi */
+[data-bs-theme="dark"] .btn-outline-primary {
+    --bs-btn-color: #ff8015;
+    --bs-btn-border-color: #ff8015;
+
+    --bs-btn-hover-bg: #ff8015;
+    --bs-btn-hover-border-color: #ff8015;
+    --bs-btn-hover-color: #262626;
+
+    --bs-btn-active-bg: #e9710b;
+    --bs-btn-active-border-color: #e9710b;
+    --bs-btn-active-color: #262626;
 }
 

@@ -13,7 +13,7 @@ $id_uporabnik = (int)$_SESSION["id_uporabnik"];
 
 // Pridobimo zgodovino treningov uporabnika
 $stmt = $pdo->prepare("
-    SELECT v.ime_vaje, z.datum, z.teza_kg, z.opis
+    SELECT v.id_vaja,v.ime_vaje, z.datum, z.teza_kg, z.opis
     FROM zapis_vaje z
     JOIN vaja v ON z.id_vaja = v.id_vaja
     WHERE z.id_uporabnik = ?
@@ -45,7 +45,83 @@ $vaje = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $steviloTreningov = count($treningi);
 $steviloVaj = count($vaje);
 
-// Ustvarjanje HTML vsebine za PDF
+
+function ustvariGraf(array $zapisi): string
+{
+    // Prikažemo zadnjih 8 zapisov
+    $zapisi = array_slice($zapisi, -8);
+
+    $teze = array_column($zapisi, "teza");
+    $min = max(0, min($teze) - 5);
+    $max = max($teze) + 5;
+
+    $tocke = [];
+    $oznake = "";
+
+    foreach ($zapisi as $i => $zapis) {
+        $x = 50 + $i * 600 / (count($zapisi) - 1);
+        $y = 175 - ($zapis["teza"] - $min) * 140 / ($max - $min);
+
+        $tocke[] = sprintf("%.1F,%.1F", $x, $y);
+
+        $datum = date("d.m.", strtotime($zapis["datum"]));
+
+        $oznake .= sprintf(
+            '<circle cx="%.1F" cy="%.1F" r="4" fill="#ff8015"/>',
+            $x, $y
+        );
+
+        $oznake .= sprintf(
+            '<text x="%.1F" y="%.1F" text-anchor="middle" font-size="12">%.1F kg</text>',
+            $x, $y - 10, $zapis["teza"]
+        );
+
+        $oznake .= sprintf(
+            '<text x="%.1F" y="205" text-anchor="middle" font-size="11">%s</text>',
+            $x, $datum
+        );
+    }
+
+    $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="225">';
+    $svg .= '<rect width="700" height="225" fill="white"/>';
+    $svg .= '<line x1="50" y1="175" x2="650" y2="175" stroke="#cccccc"/>';
+    $svg .= '<polyline points="' . implode(" ", $tocke) . '"
+             fill="none" stroke="#ff8015" stroke-width="3"/>';
+    $svg .= $oznake;
+    $svg .= '</svg>';
+
+    return "data:image/svg+xml;base64," . base64_encode($svg);
+}
+
+
+$grafi = [];
+
+// Zapise uredimo kronološko in združimo po vajah
+foreach (array_reverse($treningi) as $trening) {
+    $id = $trening["id_vaja"];
+
+    $grafi[$id]["ime"] = $trening["ime_vaje"];
+    $grafi[$id]["zapisi"][] = [
+        "datum" => $trening["datum"],
+        "teza" => (float)$trening["teza_kg"]
+    ];
+}
+
+
+$urlAplikacije = "https://kreacijskipravokotnik.tail69edf7.ts.net";
+
+$qrCode = new \Endroid\QrCode\QrCode(
+    data: $urlAplikacije,
+    size: 200
+);
+
+$writer = new \Endroid\QrCode\Writer\SvgWriter();
+$rezultat = $writer->write($qrCode);
+
+$qrSlika = "data:image/svg+xml;base64," .
+    base64_encode($rezultat->getString());
+
+
 ob_start();
 ?>
 
@@ -155,6 +231,30 @@ ob_start();
         </tbody>
     </table>
 
+
+<h2>Grafi napredka</h2>
+
+<?php foreach ($grafi as $graf): ?>
+
+    <?php if (count($graf["zapisi"]) < 2) continue; ?>
+
+    <div style="page-break-inside: avoid; margin-bottom: 25px;">
+
+        <h3>
+            <?= htmlspecialchars($graf["ime"], ENT_QUOTES, "UTF-8") ?>
+        </h3>
+
+        <img
+            src="<?= ustvariGraf($graf["zapisi"]) ?>"
+            width="650"
+            alt="Graf napredka"
+        >
+
+    </div>
+
+<?php endforeach; ?>
+
+
     <h2>Zgodovina treningov</h2>
 
     <?php if (empty($treningi)): ?>
@@ -195,6 +295,23 @@ ob_start();
         </table>
 
     <?php endif; ?>
+
+
+
+<div style="margin-top: 30px; text-align: center; page-break-inside: avoid;">
+    <h2>Odpri Fitnes zapisnik</h2>
+
+    <p>Skeniraj QR kodo za dostop do aplikacije.</p>
+
+    <img src="<?= $qrSlika ?>" width="140" height="140">
+
+    <p>
+        <a href="<?= htmlspecialchars($urlAplikacije, ENT_QUOTES, 'UTF-8') ?>">
+            Odpri aplikacijo
+        </a>
+    </p>
+</div>
+
 
 </body>
 </html>
