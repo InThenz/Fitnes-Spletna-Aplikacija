@@ -22,10 +22,9 @@ $stmt->execute([$email]);
 $uporabnik = $stmt->fetch(PDO::FETCH_ASSOC);
 
 // Preverimo uporabnika in geslo
-if (!$uporabnik || !password_verify($geslo, $uporabnik["geslo_hash"])) {
-    header("Location: prijava.php?napaka=1");
-    exit;
-}
+if (!$uporabnik ||
+    empty($uporabnik["geslo_hash"]) ||
+    !password_verify($geslo, $uporabnik["geslo_hash"])) {
 
 // Uspešna prijava
 session_regenerate_id(true);

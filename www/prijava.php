@@ -70,6 +70,12 @@
 
             </form>
 
+            <div class="mt-3">
+                <a href="google-prijava.php" class="btn btn-outline-secondary">
+                    Nadaljuj z Googlom
+                </a>
+            </div>
+
             <p class="mt-3">
                 Še nimaš računa?
                 <a href="registracija.php">Registriraj se</a>

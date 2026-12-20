@@ -1,6 +1,7 @@
 {
     "require": {
         "dompdf/dompdf": "*",
-        "endroid/qr-code": "6.1.3"
+        "endroid/qr-code": "6.1.3",
+        "google/apiclient": "^2.20"
     }
 }

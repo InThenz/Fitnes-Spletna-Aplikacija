@@ -26,9 +26,9 @@ if (empty($_SESSION["csrf_token"])) {
         <!-- Navigacijski elementi -->
         <div class="collapse navbar-collapse" id="glavnaNavigacija">
 
-<div class="navbar-nav ms-auto align-items-start align-items-lg-center gap-2 mt-3 mt-lg-0">
+    <div class="navbar-nav ms-auto align-items-start align-items-lg-center gap-2 mt-3 mt-lg-0">
                 <?php if ($jeAdmin): ?>
-                    <a href="admin.php" class="nav-link">
+                    <a href="admin.php" class="btn btn-outline-primary">
                         Administracija
                     </a>
                 <?php endif; ?>
@@ -53,7 +53,6 @@ if (empty($_SESSION["csrf_token"])) {
                     </button>
 
                 </form>
-
             </div>
         </div>
     </div>

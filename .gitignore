@@ -1,7 +1,9 @@
-
 # MySQL podatkovne datoteke
 /mysql/
 /mysql-prazna-backup/
+
+# Composer knjižnice
+/www/vendor/
 
 # Lokalne nastavitve in skrivnosti
 .env

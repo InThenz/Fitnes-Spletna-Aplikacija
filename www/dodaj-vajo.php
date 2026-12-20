@@ -7,8 +7,11 @@ if (!isset($_SESSION["id_uporabnik"])) {
     exit;
 }
 
-
-$token = $_POST["csrf_token"] ?? "";
+if (isset($_POST["csrf_token"])) {
+    $token = $_POST["csrf_token"];
+} else {
+    $token = "";
+}
 
 if (
     !is_string($token) ||
@@ -18,7 +21,6 @@ if (
     http_response_code(403);
     exit("Neveljaven varnostni žeton.");
 }
-
 
 require_once "db.php";
 
@@ -34,6 +36,7 @@ $opis = trim($_POST["opis_vaje"] ?? "");
 
 // Preverim obvezna polja
 if ($ime === "" || $skupina === "") {
+    http_response_code(400);
     exit("Ime vaje in mišična skupina sta obvezna.");
 }
 
@@ -48,5 +51,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([$ime, $skupina, $opis, $id_uporabnik]);
 
 // Vrnitev na glavno stran, da nisem na blank page.
-header("Location: index.php?dodano=1");
+$_SESSION["uspesno_dodano"] = true;
+
+header("Location: index.php");
 exit;

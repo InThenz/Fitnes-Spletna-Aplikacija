@@ -14,6 +14,10 @@ if (empty($_SESSION["csrf_token"])) {
 require_once "db.php";
 
 
+
+
+
+
 $stmtAdmin = $pdo->prepare(
     "SELECT vloga FROM uporabnik WHERE id_uporabnik = ?"
 );
@@ -106,9 +110,6 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 </head>
 <body>
-
-
-
 <?php require __DIR__ . "/navbar.php"; ?>
 
     <main class="container mt-4">
@@ -128,10 +129,12 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
             <?php unset($_SESSION["uspesno_izbrisano"]); ?>
         <?php endif; ?>
 
-        <?php if (isset($_GET["dodano"])): ?>
+        <?php if (!empty($_SESSION["uspesno_dodano"])): ?>
             <div class="alert alert-success" role="alert">
-                Nova vaja je bila uspešno dodana!
+            Nova vaja je bila uspešno dodana!
             </div>
+
+            <?php unset($_SESSION["uspesno_dodano"]); ?>
         <?php endif; ?>
 
         <?php if (!empty($_SESSION["uspesno_urejeno"])): ?>
@@ -143,74 +146,69 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
         <?php endif; ?>
 
 
-<?php if (!empty($_SESSION["uspesno_vaja_urejena"])): ?>
-    <div class="alert alert-success" role="alert">
-        Vaja je bila uspešno posodobljena!
+        <?php if (!empty($_SESSION["uspesno_vaja_urejena"])): ?>
+            <div class="alert alert-success" role="alert">
+                Vaja je bila uspešno posodobljena!
+            </div>
+            <?php unset($_SESSION["uspesno_vaja_urejena"]); ?>
+        <?php endif; ?>
+
+        <?php if (!empty($_SESSION["uspesno_vaja_izbrisana"])): ?>
+            <div class="alert alert-success" role="alert">
+                Vaja je bila uspešno izbrisana!
+            </div>
+            <?php unset($_SESSION["uspesno_vaja_izbrisana"]); ?>
+        <?php endif; ?>
+
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="h4 mb-0">Pregled aktivnosti</h1>
+
+        <a href="porocilo-pdf.php" class="btn btn-outline-primary">
+            Prenesi PDF
+        </a>
     </div>
-    <?php unset($_SESSION["uspesno_vaja_urejena"]); ?>
-<?php endif; ?>
 
-<?php if (!empty($_SESSION["uspesno_vaja_izbrisana"])): ?>
-    <div class="alert alert-success" role="alert">
-        Vaja je bila uspešno izbrisana!
-    </div>
-    <?php unset($_SESSION["uspesno_vaja_izbrisana"]); ?>
-<?php endif; ?>
+    <div class="row g-3 mb-4">
 
-
-        
-<div class="d-flex justify-content-between align-items-center gap-2 mb-4">
-    <h1 class="h4 mb-0">Pregled aktivnosti</h1>
-
-    <a href="porocilo-pdf.php" class="btn btn-outline-primary">
-        Prenesi PDF
-    </a>
-</div>
-
-<div class="row g-3 mb-4">
-
-    <!-- Število vaj -->
-    <div class="col-12 col-md-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body">
-                <p class="text-body-secondary mb-2">Moje vaje</p>
-                <h2 class="mb-0"><?= $steviloVaj ?></h2>
+        <!-- Število vaj -->
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <p class="text-body-secondary mb-2">Moje vaje</p>
+                    <h2 class="mb-0"><?= $steviloVaj ?></h2>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Število treningov -->
-    <div class="col-12 col-md-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body">
-                <p class="text-body-secondary mb-2">Treningi</p>
-                <h2 class="mb-0"><?= $steviloTreningov ?></h2>
+        <!-- Število treningov -->
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <p class="text-body-secondary mb-2">Treningi</p>
+                    <h2 class="mb-0"><?= $steviloTreningov ?></h2>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Zadnji trening -->
-    <div class="col-12 col-md-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body">
-                <p class="text-body-secondary mb-2">Zadnji trening</p>
+        <!-- Zadnji trening -->
+        <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <p class="text-body-secondary mb-2">Zadnji trening</p>
 
-                <?php if ($zadnjiTrening): ?>
-                    <h5>
-                        <?= htmlspecialchars($zadnjiTrening["ime_vaje"]) ?>
-                    </h5>
-                    <small class="text-body-secondary">
-                        <?= date("d. m. Y", strtotime($zadnjiTrening["datum"])) ?>
-                    </small>
-                <?php else: ?>
-                    <p class="mb-0">Še ni zabeleženih treningov.</p>
-                <?php endif; ?>
+                    <?php if ($zadnjiTrening): ?>
+                        <h5>
+                            <?= htmlspecialchars($zadnjiTrening["ime_vaje"]) ?>
+                        </h5>
+                        <small class="text-body-secondary">
+                            <?= date("d. m. Y", strtotime($zadnjiTrening["datum"])) ?>
+                        </small>
+                    <?php else: ?>
+                        <p class="mb-0">Še ni zabeleženih treningov.</p>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
-    </div>
-
-</div>
-
 
         <section>
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -221,7 +219,6 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 </button>
             </div>
 
-            
             <div class="collapse mb-4" id="dodajVajo">
                 <div class="card card-body">
 
@@ -285,174 +282,169 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
             </div>
 
 
+            <form id="obrazecIskanje" method="GET" action="index.php" class="row g-2 mb-4">
+                <div class="col-md-8">
+                    <input
+                        type="search"
+                        name="iskanje"
+                        class="form-control"
+                        placeholder="Išči po vaji ali mišični skupini..."
+                        aria-label="Iskanje vaj"
+                        value="<?= htmlspecialchars($iskanje, ENT_QUOTES, 'UTF-8') ?>"
+                    >
+                </div>
 
-<form id="obrazecIskanje" method="GET" action="index.php" class="row g-2 mb-4">
-    <div class="col-md-8">
-        <input
-            type="search"
-            name="iskanje"
-            class="form-control"
-            placeholder="Išči po vaji ali mišični skupini..."
-            aria-label="Iskanje vaj"
-            value="<?= htmlspecialchars($iskanje, ENT_QUOTES, 'UTF-8') ?>"
-        >
-    </div>
+                <div class="col-md-3">
+                    <select name="razvrsti" class="form-select" aria-label="Razvrščanje vaj">
+                        <option value="ime_asc" <?= $razvrsti === "ime_asc" ? "selected" : "" ?>>
+                            Ime A–Ž
+                        </option>
 
-    <div class="col-md-3">
-        <select name="razvrsti" class="form-select" aria-label="Razvrščanje vaj">
-            <option value="ime_asc" <?= $razvrsti === "ime_asc" ? "selected" : "" ?>>
-                Ime A–Ž
-            </option>
+                        <option value="ime_desc" <?= $razvrsti === "ime_desc" ? "selected" : "" ?>>
+                            Ime Ž–A
+                        </option>
 
-            <option value="ime_desc" <?= $razvrsti === "ime_desc" ? "selected" : "" ?>>
-                Ime Ž–A
-            </option>
+                        <option value="skupina_asc" <?= $razvrsti === "skupina_asc" ? "selected" : "" ?>>
+                            Skupina A–Ž
+                        </option>
 
-            <option value="skupina_asc" <?= $razvrsti === "skupina_asc" ? "selected" : "" ?>>
-                Skupina A–Ž
-            </option>
+                        <option value="skupina_desc" <?= $razvrsti === "skupina_desc" ? "selected" : "" ?>>
+                            Skupina Ž–A
+                        </option>
+                    </select>
+                </div>
 
-            <option value="skupina_desc" <?= $razvrsti === "skupina_desc" ? "selected" : "" ?>>
-                Skupina Ž–A
-            </option>
-        </select>
-    </div>
-
-    <div class="col-md-1">
-        <button type="submit" class="btn btn-primary w-100">
-            Išči
-        </button>
-    </div>
-
-</form>        
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Išči
+                    </button>
+                </div>
+            </form>        
             
-<div class="accordion mb-4" id="dinamicneVaje">
+            <div class="accordion mb-4" id="dinamicneVaje">
 
-    <?php foreach ($vaje as $vaja): ?>
+                <?php foreach ($vaje as $vaja): ?>
+                    <?php
+                        $stmtZapisi = $pdo->prepare(
+                        "SELECT id_zapis, datum, teza_kg, opis
+                        FROM zapis_vaje
+                        WHERE id_uporabnik = ? AND id_vaja = ?
+                        ORDER BY datum DESC, id_zapis DESC"
+                    );
 
-        <?php
-        $stmtZapisi = $pdo->prepare(
-    "SELECT id_zapis, datum, teza_kg, opis
-     FROM zapis_vaje
-     WHERE id_uporabnik = ? AND id_vaja = ?
-     ORDER BY datum DESC, id_zapis DESC"
-);
+                        $stmtZapisi->execute([
+                        $id_uporabnik,
+                        $vaja["id_vaja"]
+                    ]);
 
-$stmtZapisi->execute([
-    $id_uporabnik,
-    $vaja["id_vaja"]
-]);
+                        $zgodovina = $stmtZapisi->fetchAll(PDO::FETCH_ASSOC);
 
-$zgodovina = $stmtZapisi->fetchAll(PDO::FETCH_ASSOC);
+                    ?>
 
-?>
+                    <div class="accordion-item" data-id-vaja="<?= (int)$vaja['id_vaja'] ?>">
 
-                <div class="accordion-item" data-id-vaja="<?= (int)$vaja['id_vaja'] ?>">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#vaja<?= (int)$vaja['id_vaja'] ?>">
 
-                    <h3 class="accordion-header">
-                        <button class="accordion-button collapsed"
-                                type="button"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#vaja<?= (int)$vaja['id_vaja'] ?>">
+                                <?= htmlspecialchars($vaja["ime_vaje"]) ?>
 
-                            <?= htmlspecialchars($vaja["ime_vaje"]) ?>
+                            </button>
+                        </h3>
 
-                        </button>
-                    </h3>
-
-                    
-                    <div id="vaja<?= (int)$vaja['id_vaja'] ?>"
-                        class="accordion-collapse collapse <?= (isset($_GET['id_vaja']) && (int)$_GET['id_vaja'] === (int)$vaja['id_vaja']) ? 'show' : '' ?>"
-                        data-bs-parent="#dinamicneVaje">
-
-
-                        
-        <div class="accordion-body">
+                                
+                        <div id="vaja<?= (int)$vaja['id_vaja'] ?>"
+                            class="accordion-collapse collapse <?= (isset($_GET['id_vaja']) && (int)$_GET['id_vaja'] === (int)$vaja['id_vaja']) ? 'show' : '' ?>"
+                            data-bs-parent="#dinamicneVaje">
+                
+            <div class="accordion-body">
 
 
-<!-- Upravljanje posamezne vaje -->
-<div class="d-flex gap-2 flex-wrap mb-3">
+            <!-- Upravljanje posamezne vaje -->
+            <div class="d-flex gap-2 flex-wrap mb-3">
 
-    <button type="button"
-            class="btn btn-outline-secondary btn-sm"
-            data-bs-toggle="collapse"
-            data-bs-target="#urediVajo<?= (int)$vaja['id_vaja'] ?>">
-        Uredi vajo
-    </button>
+                <button type="button"
+                        class="btn btn-outline-secondary btn-sm"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#urediVajo<?= (int)$vaja['id_vaja'] ?>">
+                    Uredi vajo
+                </button>
 
-    <form action="izbrisi-vajo.php"
-          method="POST"
-          onsubmit="return confirm('Ali res želiš izbrisati to vajo?');">
+                <form action="izbrisi-vajo.php"
+                    method="POST"
+                    onsubmit="return confirm('Ali res želiš izbrisati to vajo?');">
 
-        <input type="hidden"
-               name="csrf_token"
-               value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="hidden"
+                        name="csrf_token"
+                        value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
 
-        <input type="hidden"
-               name="id_vaja"
-               value="<?= (int)$vaja['id_vaja'] ?>">
+                    <input type="hidden"
+                        name="id_vaja"
+                        value="<?= (int)$vaja['id_vaja'] ?>">
 
-        <button type="submit"
-                class="btn btn-outline-danger btn-sm"
-                <?= !empty($zgodovina) ? "disabled" : "" ?>>
-            Izbriši vajo
-        </button>
-    </form>
+                    <button type="submit"
+                            class="btn btn-outline-danger btn-sm"
+                            <?= !empty($zgodovina) ? "disabled" : "" ?>>
+                        Izbriši vajo
+                    </button>
+                </form>
 
-</div>
+            </div>
 
-<?php if (!empty($zgodovina)): ?>
-    <p class="text-body-secondary small">
-        Vajo lahko izbrišeš, ko nima več zabeleženih treningov.
-    </p>
-<?php endif; ?>
+            <?php if (!empty($zgodovina)): ?>
+                <p class="text-body-secondary small">
+                    Vajo lahko izbrišeš, ko nima več zabeleženih treningov.
+                </p>
+            <?php endif; ?>
 
-<!-- Obrazec za urejanje vaje -->
-<div class="collapse mb-3"
-     id="urediVajo<?= (int)$vaja['id_vaja'] ?>">
+            <!-- Obrazec za urejanje vaje -->
+            <div class="collapse mb-3"
+                id="urediVajo<?= (int)$vaja['id_vaja'] ?>">
 
-    <form action="uredi-vajo.php" method="POST"
-          class="border rounded p-3">
+                <form action="uredi-vajo.php" method="POST"
+                    class="border rounded p-3">
 
-        <input type="hidden"
-               name="csrf_token"
-               value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="hidden"
+                        name="csrf_token"
+                        value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
 
-        <input type="hidden"
-               name="id_vaja"
-               value="<?= (int)$vaja['id_vaja'] ?>">
+                    <input type="hidden"
+                        name="id_vaja"
+                        value="<?= (int)$vaja['id_vaja'] ?>">
 
-        <div class="mb-3">
-            <label class="form-label">Ime vaje</label>
-            <input type="text"
-                   name="ime_vaje"
-                   class="form-control"
-                   value="<?= htmlspecialchars($vaja['ime_vaje'], ENT_QUOTES, 'UTF-8') ?>"
-                   required>
-        </div>
+                    <div class="mb-3">
+                        <label class="form-label">Ime vaje</label>
+                        <input type="text"
+                            name="ime_vaje"
+                            class="form-control"
+                            value="<?= htmlspecialchars($vaja['ime_vaje'], ENT_QUOTES, 'UTF-8') ?>"
+                            required>
+                    </div>
 
-        <div class="mb-3">
-            <label class="form-label">Mišična skupina</label>
-            <input type="text"
-                   name="misicna_skupina"
-                   class="form-control"
-                   value="<?= htmlspecialchars($vaja['misicna_skupina'], ENT_QUOTES, 'UTF-8') ?>"
-                   required>
-        </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mišična skupina</label>
+                        <input type="text"
+                            name="misicna_skupina"
+                            class="form-control"
+                            value="<?= htmlspecialchars($vaja['misicna_skupina'], ENT_QUOTES, 'UTF-8') ?>"
+                            required>
+                    </div>
 
-        <div class="mb-3">
-            <label class="form-label">Opis</label>
-            <textarea name="opis_vaje"
-                      class="form-control"
-                      rows="3"><?= htmlspecialchars($vaja['opis_vaje'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
-        </div>
+                    <div class="mb-3">
+                        <label class="form-label">Opis</label>
+                        <textarea name="opis_vaje"
+                                class="form-control"
+                                rows="3"><?= htmlspecialchars($vaja['opis_vaje'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                    </div>
 
-        <button type="submit" class="btn btn-primary">
-            Shrani spremembe
-        </button>
+                    <button type="submit" class="btn btn-primary">
+                        Shrani spremembe
+                    </button>
 
-    </form>
-</div>
+                </form>
+            </div>
 
 
             <p>
@@ -476,199 +468,198 @@ $zgodovina = $stmtZapisi->fetchAll(PDO::FETCH_ASSOC);
                     value="<?= (int)$vaja['id_vaja'] ?>">
 
                 <div class="mb-3">
-        <label for="datumVaja<?= (int)$vaja['id_vaja'] ?>"
-               class="form-label">
-            Datum treninga
-        </label>
+                    <label for="datumVaja<?= (int)$vaja['id_vaja'] ?>"
+                        class="form-label">
+                        Datum treninga
+                    </label>
 
-        <input type="date"
-               id="datumVaja<?= (int)$vaja['id_vaja'] ?>"
-               name="datum"
-               class="form-control"
-               required>
-    </div>
+                    <input type="date"
+                        id="datumVaja<?= (int)$vaja['id_vaja'] ?>"
+                        name="datum"
+                        class="form-control"
+                        required>
+                </div>
 
-    <!-- Teža -->
-    <div class="mb-3">
-        <label for="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
-               class="form-label">
-            Teža (kg)
-        </label>
+                <!-- Teža -->
+                <div class="mb-3">
+                    <label for="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
+                        class="form-label">
+                        Teža (kg)
+                    </label>
 
-        <input type="number"
-               id="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
-               name="teza"
-               class="form-control"
-               min="0"
-               step="0.5"
-               required>
-    </div>
+                    <input type="number"
+                        id="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
+                        name="teza"
+                        class="form-control"
+                        min="0"
+                        step="0.5"
+                        required>
+                </div>
 
-    <!-- Opis -->
-    <div class="mb-3">
-        <label for="opisVaja<?= (int)$vaja['id_vaja'] ?>"
-               class="form-label">
-            Opis (neobvezno)
-        </label>
+                <!-- Opis -->
+                <div class="mb-3">
+                    <label for="opisVaja<?= (int)$vaja['id_vaja'] ?>"
+                        class="form-label">
+                        Opis (neobvezno)
+                    </label>
 
-        <textarea id="opisVaja<?= (int)$vaja['id_vaja'] ?>"
-                  name="opis"
-                  class="form-control"
-                  rows="3"></textarea>
-    </div>
+                    <textarea id="opisVaja<?= (int)$vaja['id_vaja'] ?>"
+                            name="opis"
+                            class="form-control"
+                            rows="3"></textarea>
+                </div>
 
-    <button type="submit" class="btn-outline-primary">
-        Shrani trening
-    </button>
-            </form>
+                <button type="submit" class="btn-outline-primary">
+                    Shrani trening
+                </button>
+                        </form>
 
-            
-        <h5 class="mt-4">Zgodovina treningov</h5>
+                        
+                    <h5 class="mt-4">Zgodovina treningov</h5>
 
-        <?php if (empty($zgodovina)): ?>
+                    <?php if (empty($zgodovina)): ?>
 
-            <p class="text-muted">
-                Za to vajo še ni shranjenih treningov.
-            </p>
+                        <p class="text-muted">
+                            Za to vajo še ni shranjenih treningov.
+                        </p>
 
-        <?php else: ?>
-            <div class="table-responsive align-middle">
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th>Datum</th>
-                            <th>Teža (kg)</th>
-                            <th>Opis</th>
-                            <th>Dejanje</th>
-                        </tr>
-                    </thead>
+                    <?php else: ?>
+                        <div class="table-responsive align-middle">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Datum</th>
+                                        <th>Teža (kg)</th>
+                                        <th>Opis</th>
+                                        <th>Dejanje</th>
+                                    </tr>
+                                </thead>
 
-                    <tbody>
-                        <?php foreach ($zgodovina as $zapis): ?>
-                            <tr>
-                                <td><?= htmlspecialchars($zapis["datum"]) ?></td>
-                                <td><?= htmlspecialchars($zapis["teza_kg"]) ?> kg</td>
-                                <td><?= htmlspecialchars($zapis["opis"] ?? "") ?></td>
-                                
-                                <td>
-                                    
-                                <button type="button"
-                                        class="btn btn-outline-primary btn-sm mb-2"
-                                        data-bs-toggle="collapse"
-                                        data-bs-target="#uredi<?= (int)$zapis['id_zapis'] ?>">
-                                    Uredi
-                                </button>
+                                <tbody>
+                                    <?php foreach ($zgodovina as $zapis): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($zapis["datum"]) ?></td>
+                                            <td><?= htmlspecialchars($zapis["teza_kg"]) ?> kg</td>
+                                            <td><?= htmlspecialchars($zapis["opis"] ?? "") ?></td>
+                                            
+                                            <td>
+                                                
+                                            <button type="button"
+                                                    class="btn btn-outline-primary btn-sm mb-2"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#uredi<?= (int)$zapis['id_zapis'] ?>">
+                                                Uredi
+                                            </button>
 
-                                <div class="collapse mt-2 mb-3"
-                                    id="uredi<?= (int)$zapis['id_zapis'] ?>">
+                                            <div class="collapse mt-2 mb-3"
+                                                id="uredi<?= (int)$zapis['id_zapis'] ?>">
 
-                                    <form action="uredi-zapis.php" method="POST">
+                                                <form action="uredi-zapis.php" method="POST">
 
-                                        <input type="hidden"
-                                            name="csrf_token"
-                                            value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                                                    <input type="hidden"
+                                                        name="csrf_token"
+                                                        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
-                                        <input type="hidden"
-                                            name="id_zapis"
-                                            value="<?= (int)$zapis['id_zapis'] ?>">
+                                                    <input type="hidden"
+                                                        name="id_zapis"
+                                                        value="<?= (int)$zapis['id_zapis'] ?>">
 
-                                        <input type="hidden"
-                                            name="id_vaja"
-                                            value="<?= (int)$vaja['id_vaja'] ?>">
+                                                    <input type="hidden"
+                                                        name="id_vaja"
+                                                        value="<?= (int)$vaja['id_vaja'] ?>">
 
-                                        <label class="form-label">Datum</label>
-                                        <input type="date"
-                                            name="datum"
-                                            class="form-control mb-2"
-                                            value="<?= htmlspecialchars($zapis['datum']) ?>"
-                                            required>
+                                                    <label class="form-label">Datum</label>
+                                                    <input type="date"
+                                                        name="datum"
+                                                        class="form-control mb-2"
+                                                        value="<?= htmlspecialchars($zapis['datum']) ?>"
+                                                        required>
 
-                                        <label class="form-label">Teža (kg)</label>
-                                        <input type="number"
-                                            name="teza"
-                                            class="form-control mb-2"
-                                            min="0"
-                                            step="0.5"
-                                            value="<?= htmlspecialchars($zapis['teza_kg']) ?>"
-                                            required>
+                                                    <label class="form-label">Teža (kg)</label>
+                                                    <input type="number"
+                                                        name="teza"
+                                                        class="form-control mb-2"
+                                                        min="0"
+                                                        step="0.5"
+                                                        value="<?= htmlspecialchars($zapis['teza_kg']) ?>"
+                                                        required>
 
-                                        <label class="form-label">Opis</label>
-                                        <textarea name="opis"
-                                                class="form-control mb-2"
-                                                rows="2"><?= htmlspecialchars($zapis['opis'] ?? '') ?></textarea>
+                                                    <label class="form-label">Opis</label>
+                                                    <textarea name="opis"
+                                                            class="form-control mb-2"
+                                                            rows="2"><?= htmlspecialchars($zapis['opis'] ?? '') ?></textarea>
 
-                                        <button type="submit" class="btn btn-success btn-sm">
-                                            Shrani spremembe
-                                        </button>
+                                                    <button type="submit" class="btn btn-success btn-sm">
+                                                        Shrani spremembe
+                                                    </button>
 
-                                    </form>
+                                                </form>
 
-                                </div>
+                                            </div>
 
-                                    <form action="izbrisi-zapis.php" method="POST">
+                                                <form action="izbrisi-zapis.php" method="POST">
 
-                                        <input type="hidden"
-                                            name="csrf_token"
-                                            value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
-                                        <input type="hidden"
-                                            name="id_zapis"
-                                            value="<?= (int)$zapis['id_zapis'] ?>">
+                                                    <input type="hidden"
+                                                        name="csrf_token"
+                                                        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                                                    <input type="hidden"
+                                                        name="id_zapis"
+                                                        value="<?= (int)$zapis['id_zapis'] ?>">
 
-                                        <input type="hidden"
-                                            name="id_vaja"
-                                            value="<?= (int)$vaja['id_vaja'] ?>">
+                                                    <input type="hidden"
+                                                        name="id_vaja"
+                                                        value="<?= (int)$vaja['id_vaja'] ?>">
 
-                        <!-- Funkcija return vsebuje vso kodo, da te še enkrat vpraša če želiš potrditi kar počneš. -->
-                                        <button type="submit"
-                                                class="btn btn-danger btn-sm"
-                                                onclick="return confirm('Ali res želiš izbrisati ta trening?');">
-                                            Izbriši
-                                        </button>
-                                    </form>
-                                </td>
+                                    <!-- Funkcija return vsebuje vso kodo, da te še enkrat vpraša če želiš potrditi kar počneš. -->
+                                                    <button type="submit"
+                                                            class="btn btn-danger btn-sm"
+                                                            onclick="return confirm('Ali res želiš izbrisati ta trening?');">
+                                                        Izbriši
+                                                    </button>
+                                                </form>
+                                            </td>
 
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
 
-        <?php endif; ?>
+                    <?php endif; ?>
 
-        <?php if (!empty($zgodovina)): ?>
+                    <?php if (!empty($zgodovina)): ?>
 
-    <h5 class="mt-4">Graf napredka</h5>
+                <h5 class="mt-4">Graf napredka</h5>
 
-    <div class="card p-3 mb-4">
+                <div class="card p-3 mb-4">
 
-        <canvas
-            id="grafVaja<?= (int)$vaja['id_vaja'] ?>"
-            data-id-vaja="<?= (int)$vaja['id_vaja'] ?>"
-            role="img"
-            aria-label="Graf napredka pri vaji <?= htmlspecialchars($vaja['ime_vaje'], ENT_QUOTES, 'UTF-8') ?>">
-        </canvas>
+                    <canvas
+                        id="grafVaja<?= (int)$vaja['id_vaja'] ?>"
+                        data-id-vaja="<?= (int)$vaja['id_vaja'] ?>"
+                        role="img"
+                        aria-label="Graf napredka pri vaji <?= htmlspecialchars($vaja['ime_vaje'], ENT_QUOTES, 'UTF-8') ?>">
+                    </canvas>
 
-        <p class="graf-status small text-body-secondary"
-           role="status"
-           aria-live="polite">
-        </p>
+                    <p class="graf-status small text-body-secondary"
+                    role="status"
+                    aria-live="polite">
+                    </p>
 
-    </div> <!-- Konec kartice z grafom -->
+                            </div> <!-- Konec kartice z grafom -->
 
-<?php endif; ?>
+                        <?php endif; ?>
 
-</div> <!-- Konec accordion-body -->
+                        </div> <!-- Konec accordion-body -->
 
-</div> <!-- Konec accordion-collapse -->
+                    </div> <!-- Konec accordion-collapse -->
 
-</div> <!-- Konec accordion-item -->
+                </div> <!-- Konec accordion-item -->
 
-<?php endforeach; ?>
+                <?php endforeach; ?>
 
-</div> <!-- Konec dinamicneVaje -->
-</div>
-
-</section>
+            </div> <!-- Konec dinamicneVaje -->
+        </div>
+    </section>
 </main>
 
     
