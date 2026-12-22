@@ -1,4 +1,5 @@
 <?php
+//Lazy loading grafov, da se ne naložijo vsi naenkrat ko osvežim stran.
 session_start();
 
 header("Content-Type: application/json; charset=utf-8");

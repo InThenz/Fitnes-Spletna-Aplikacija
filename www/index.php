@@ -105,8 +105,8 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
     <title>Fitnes zapisnik</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
-    <script src="tema.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">    <script src="tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -212,12 +212,39 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
         <section>
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2>Moje vaje</h2>
 
-                <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#dodajVajo">
-                    + Dodaj vajo
-                </button>
+                <h2 class="mb-0">Moje vaje</h2>
+
+                <div class="d-flex gap-2">
+
+                    <!-- Iskanje vaj -->
+                    <button class="btn btn-outline-secondary"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#iskanjeVaj"
+                            aria-expanded="false"
+                            aria-controls="iskanjeVaj"
+                            aria-label="Iskanje vaj">
+
+                        <i class="bi bi-search" aria-hidden="true"></i>
+
+                    </button>
+
+                    <!-- Dodajanje vaje -->
+                    <button class="btn btn-outline-secondary"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#dodajVajo"
+                            aria-expanded="false"
+                            aria-controls="dodajVajo">
+
+                        + Dodaj vajo
+
+                    </button>
+
             </div>
+
+        </div>
 
             <div class="collapse mb-4" id="dodajVajo">
                 <div class="card card-body">
@@ -283,41 +310,18 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
 
             <form id="obrazecIskanje" method="GET" action="index.php" class="row g-2 mb-4">
-                <div class="col-md-8">
-                    <input
-                        type="search"
-                        name="iskanje"
-                        class="form-control"
-                        placeholder="Išči po vaji ali mišični skupini..."
-                        aria-label="Iskanje vaj"
-                        value="<?= htmlspecialchars($iskanje, ENT_QUOTES, 'UTF-8') ?>"
-                    >
-                </div>
+                <div class="collapse" id="iskanjeVaj">
 
-                <div class="col-md-3">
-                    <select name="razvrsti" class="form-select" aria-label="Razvrščanje vaj">
-                        <option value="ime_asc" <?= $razvrsti === "ime_asc" ? "selected" : "" ?>>
-                            Ime A–Ž
-                        </option>
+                    <form id="obrazecIskanje" method="GET"
+                        action="index.php" class="mb-4">
 
-                        <option value="ime_desc" <?= $razvrsti === "ime_desc" ? "selected" : "" ?>>
-                            Ime Ž–A
-                        </option>
-
-                        <option value="skupina_asc" <?= $razvrsti === "skupina_asc" ? "selected" : "" ?>>
-                            Skupina A–Ž
-                        </option>
-
-                        <option value="skupina_desc" <?= $razvrsti === "skupina_desc" ? "selected" : "" ?>>
-                            Skupina Ž–A
-                        </option>
-                    </select>
-                </div>
-
-                <div class="col-md-1">
-                    <button type="submit" class="btn btn-primary w-100">
-                        Išči
-                    </button>
+                        <input type="search"
+                            name="iskanje"
+                            class="form-control"
+                            placeholder="Išči po vaji ali mišični skupini..."
+                            aria-label="Iskanje vaj"
+                            value="<?= htmlspecialchars($iskanje) ?>">
+                    </form>
                 </div>
             </form>        
             
@@ -456,7 +460,19 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?= htmlspecialchars($vaja["opis_vaje"] ?? "") ?>
             </p>
 
-            <h5 class="mt-4">Dodaj trening</h5>
+            <button class="btn btn-outline-secondary w-100 mt-4 d-flex justify-content-between"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#dodajTrening<?= (int)$vaja['id_vaja'] ?>"
+                    aria-expanded="false"
+                    aria-controls="dodajTrening<?= (int)$vaja['id_vaja'] ?>">
+
+                <span>Dodaj trening</span>
+                <span aria-hidden="true">+</span>
+
+            </button>
+
+            <div class="collapse mt-3" id="dodajTrening<?= (int)$vaja['id_vaja'] ?>">
 
             <form action="shrani-vajo.php" method="POST">
 
@@ -509,10 +525,11 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                             rows="3"></textarea>
                 </div>
 
-                <button type="submit" class="btn-outline-primary">
+                <button type="submit" class="btn btn-outline-primary">
                     Shrani trening
                 </button>
-                        </form>
+            </form>
+            </div> <!-- Konec collapse za dodajanje treninga -->
 
                         
                     <h5 class="mt-4">Zgodovina treningov</h5>

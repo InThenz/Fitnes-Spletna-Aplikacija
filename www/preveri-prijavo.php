@@ -26,6 +26,9 @@ if (!$uporabnik ||
     empty($uporabnik["geslo_hash"]) ||
     !password_verify($geslo, $uporabnik["geslo_hash"])) {
 
+    header("Location: prijava.php?napaka=1");
+    exit;
+}
 // Uspešna prijava
 session_regenerate_id(true);
 

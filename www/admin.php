@@ -68,11 +68,10 @@ foreach ($uporabniki as $uporabnik) {
     <title>Administracija | Fitnes zapisnik</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="tema.js"></script>
+<link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">    <script src="tema.js"></script>
 </head>
     <body>
-            <?php require "navbar.php"; ?>
+            <?php require __DIR__ . "/navbar.php"; ?>
             <main class="container mt-4">
 
                 <div class="d-flex justify-content-between align-items-center mb-4">

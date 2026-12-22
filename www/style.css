@@ -74,7 +74,7 @@ main {
 }
 
 
-/* Monkeytype-inspired Dark Mode */
+/* Temna tema */
 [data-bs-theme="dark"] {
     --bs-body-bg: #303030;
     --bs-tertiary-bg: #303030;
@@ -153,5 +153,32 @@ main {
     --bs-btn-active-bg: #e9710b;
     --bs-btn-active-border-color: #e9710b;
     --bs-btn-active-color: #262626;
+}
+
+/* Svetli način */
+[data-bs-theme="light"] .btn-outline-secondary {
+    --bs-btn-color: #495057;
+    --bs-btn-border-color: #495057;
+}
+
+/* Temni način */
+[data-bs-theme="dark"] .btn-outline-secondary {
+    --bs-btn-color: #d1d0c5;
+    --bs-btn-border-color: #d1d0c5;
+    --bs-btn-hover-bg: #d1d0c5;
+    --bs-btn-hover-color: #262626;
+    --bs-btn-hover-border-color: #d1d0c5;
+}
+
+/* Zaobljenost elementov */
+.btn,
+.form-control,
+.form-select,
+.card,
+.accordion-item,
+.accordion-button,
+.alert,
+.modal-content {
+    border-radius: 4px !important;
 }
 

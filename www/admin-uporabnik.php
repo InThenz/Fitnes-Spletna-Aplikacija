@@ -22,6 +22,8 @@ if ($vloga !== "admin") { //če vloga ni admin potem da error 403
     exit("Nimaš dovoljenja za dostop.");
 }
 
+$jeAdmin = true;
+
 // Pridobim ID uporabnika iz URL-ja z get metodo
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
@@ -80,12 +82,11 @@ $treningi = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <title>Podrobnosti uporabnika</title>
 
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-            <link rel="stylesheet" href="style.css">
-            <script src="tema.js"></script>
+<link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">            <script src="tema.js"></script>
         </head>
 <body>
 
-<?php require "/navbar.php"; ?>
+<?php require __DIR__ . "/navbar.php"; ?>
 
             <main class="container mt-4">
                 <a href="admin.php" class="btn btn-outline-primary mb-4">
