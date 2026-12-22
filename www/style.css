@@ -170,6 +170,18 @@ main {
     --bs-btn-hover-border-color: #d1d0c5;
 }
 
+.offcanvas {
+    --bs-offcanvas-width: 300px;
+    max-width: 85vw;
+}
+
+/* Svetli način */
+[data-bs-theme="light"] {
+    --bs-body-bg: #f8f8f8;
+    --bs-tertiary-bg: #f2f2f2;
+    --bs-secondary-bg: #e9e9e9;
+}
+
 /* Zaobljenost elementov */
 .btn,
 .form-control,
@@ -181,4 +193,7 @@ main {
 .modal-content {
     border-radius: 4px !important;
 }
+
+
+
 

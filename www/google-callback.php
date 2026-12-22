@@ -12,6 +12,9 @@ if (!isset($_SESSION["google_state"], $_GET["state"]) ||
 
 unset($_SESSION["google_state"]);
 
+$idPovezave = $_SESSION["google_povezi_id"] ?? null;
+unset($_SESSION["google_povezi_id"]);
+
 // Preverimo, ali je Google vrnil prijavno kodo
 if (empty($_GET["code"])) {
     header("Location: prijava.php");
@@ -39,6 +42,24 @@ if (!$podatki || empty($podatki["email_verified"])) {
 // Pridobimo podatke uporabnika
 $google_id = $podatki["sub"];
 $email = $podatki["email"];
+
+// Povezovanje obstoječega računa
+if ($idPovezave !== null) {
+
+    if ((int)($_SESSION["id_uporabnik"] ?? 0) !== $idPovezave) {
+        exit("Neveljavna seja.");
+    }
+
+    $_SESSION["google_povezava"] = [
+        "id_uporabnik" => $idPovezave,
+        "google_id" => $google_id,
+        "email" => $email,
+        "velja_do" => time() + 300
+    ];
+
+    header("Location: povezi-google.php");
+    exit;
+}
 
 // Preverimo, ali uporabnik že obstaja
 $stmt = $pdo->prepare(

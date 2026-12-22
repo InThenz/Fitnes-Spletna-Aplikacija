@@ -162,10 +162,6 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
     <div class="d-flex justify-content-between align-items-center gap-2 mb-4">
         <h1 class="h4 mb-0">Pregled aktivnosti</h1>
-
-        <a href="porocilo-pdf.php" class="btn btn-outline-primary">
-            Prenesi PDF
-        </a>
     </div>
 
     <div class="row g-3 mb-4">
@@ -460,7 +456,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?= htmlspecialchars($vaja["opis_vaje"] ?? "") ?>
             </p>
 
-            <button class="btn btn-outline-secondary w-100 mt-4 d-flex justify-content-between"
+            <button class="btn btn-outline-secondary bg-transparent text-body w-100 mt-4 d-flex justify-content-between"
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#dodajTrening<?= (int)$vaja['id_vaja'] ?>"
