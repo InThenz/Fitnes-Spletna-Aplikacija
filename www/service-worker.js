@@ -1,4 +1,4 @@
-const CACHE = "fitnes-offline-v2";
+const CACHE = "fitnes-offline-v3";
 
 // Ob namestitvi shranimo stran za uporabo brez povezave.
 self.addEventListener("install", function (dogodek) {
@@ -6,8 +6,8 @@ self.addEventListener("install", function (dogodek) {
         caches.open(CACHE).then(function (cache) {
             return cache.addAll([
                 "./offline.html",
-                "./logo192.png",
-                "./logo512.png"
+                "./assets/img/logo192.png",
+                "./assets/img/logo512.png"
             ]);
         })
     );

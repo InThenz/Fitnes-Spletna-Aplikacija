@@ -82,7 +82,7 @@ $treningi = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <title>Podrobnosti uporabnika</title>
 
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">            <script src="tema.js"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">            <script src="assets/js/tema.js"></script>
         </head>
 <body>
 

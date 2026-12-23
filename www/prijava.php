@@ -28,12 +28,12 @@
     <title>Prijava | Fitnes zapisnik</title>
 
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="logo512.png">
+    <link rel="apple-touch-icon" href="assets/img/logo512.png">
     <meta name="theme-color" content="#303030">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="tema.js"></script>
-<link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>"></head>
+    <script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>"></head>
     <body>
         <main class="container mt-5" style="max-width: 500px;">
 

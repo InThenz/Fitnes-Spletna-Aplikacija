@@ -105,12 +105,12 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
     <title>Fitnes zapisnik</title>
     
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="logo512.png">
+    <link rel="apple-touch-icon" href="assets/img/logo512.png">
     <meta name="theme-color" content="#303030">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">    <script src="tema.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">    <script src="assets/js/tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 </head>
 
@@ -775,6 +775,6 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
     </section>
 </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="iskanje.js"></script>
-    <script src="grafi.js?v=<?= filemtime(__DIR__ . '/grafi.js') ?>"></script></body>
+    <script src="assets/js/iskanje.js"></script>
+    <script src="assets/js/grafi.js?v=<?= filemtime(__DIR__ . '/assets/js/grafi.js') ?>"></script></body>
 </html>
