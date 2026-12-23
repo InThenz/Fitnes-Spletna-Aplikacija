@@ -8,11 +8,18 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 // Pridobimo podatke iz obrazca
-$email = trim($_POST["email"] ?? "");
+$email = $_POST["email"] ?? "";
 $geslo = $_POST["geslo"] ?? "";
 
+if (!is_string($email) || !is_string($geslo)) {
+    exit("Neveljavni podatki.");
+}
+
+$email = trim($email);
+
 // Poiščemo uporabnika v podatkovni bazi
-$sql = "SELECT id_uporabnik, uporabnisko_ime, geslo_hash
+$sql = "SELECT id_uporabnik, uporabnisko_ime, geslo_hash,
+               email, email_2fa
         FROM uporabnik
         WHERE email = ?";
 
@@ -29,10 +36,32 @@ if (!$uporabnik ||
     header("Location: prijava.php?napaka=1");
     exit;
 }
-// Uspešna prijava
+
+// Pripravimo novo sejo
+$_SESSION = [];
 session_regenerate_id(true);
 
-$_SESSION["id_uporabnik"] = (int)$uporabnik["id_uporabnik"];
+$id = (int) $uporabnik["id_uporabnik"];
+
+// Preverimo, ali ima uporabnik aktivirano 2FA
+if ((int) $uporabnik["email_2fa"] === 1) {
+
+    require_once "2fa-funkcije.php";
+
+    if (poslji2FAKodo($pdo, $id, $uporabnik["email"], "prijava")) {
+
+        $_SESSION["2fa_prijava_id"] = $id;
+
+        header("Location: preveri-2fa.php");
+        exit;
+    }
+
+    header("Location: prijava.php?napaka_2fa=1");
+    exit;
+}
+
+// Običajna prijava brez 2FA
+$_SESSION["id_uporabnik"] = $id;
 $_SESSION["uporabnisko_ime"] = $uporabnik["uporabnisko_ime"];
 
 // Preusmeritev na glavno stran

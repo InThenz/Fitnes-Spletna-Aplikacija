@@ -45,6 +45,15 @@
                 </div>
             <?php endif; ?>
 
+            <?php if (isset($_GET["napaka_2fa"])): ?>
+
+                <div class="alert alert-danger" role="alert">
+                    Varnostne kode ni bilo mogoče poslati.
+                    Poskusi ponovno čez minuto.
+                </div>
+
+            <?php endif; ?>
+
             <form action="preveri-prijavo.php" method="POST">
 
                 <div class="mb-3">

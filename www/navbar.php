@@ -11,6 +11,23 @@ $stmtGoogle = $pdo->prepare(
 $stmtGoogle->execute([$_SESSION["id_uporabnik"]]);
 
 $googlePovezan = !empty($stmtGoogle->fetchColumn());
+
+require_once __DIR__ . "/db.php";
+
+$ima2FA = false;
+
+if (isset($_SESSION["id_uporabnik"])) {
+
+    $stmt2FA = $pdo->prepare(
+        "SELECT email_2fa
+         FROM uporabnik
+         WHERE id_uporabnik = ?"
+    );
+
+    $stmt2FA->execute([$_SESSION["id_uporabnik"]]);
+
+    $ima2FA = (bool) $stmt2FA->fetchColumn();
+}
 ?>
 
 <nav class="navbar bg-body border-bottom">
@@ -69,6 +86,20 @@ $googlePovezan = !empty($stmtGoogle->fetchColumn());
                        class="btn btn-outline-primary">
                         Administracija
                     </a>
+                <?php endif; ?>
+
+                <?php if ($ima2FA): ?>
+
+                    <a href="nastavitve-2fa.php" class="btn btn-outline-success">
+                        2FA aktivirana
+                    </a>
+
+                <?php else: ?>
+
+                    <a href="nastavitve-2fa.php" class="btn btn-outline-primary">
+                        Aktiviraj 2FA
+                    </a>
+
                 <?php endif; ?>
 
                 <?php if ($googlePovezan): ?>
