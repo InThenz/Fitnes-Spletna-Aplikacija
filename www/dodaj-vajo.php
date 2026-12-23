@@ -33,6 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 $ime = trim($_POST["ime_vaje"] ?? "");
 $skupina = trim($_POST["misicna_skupina"] ?? "");
 $opis = trim($_POST["opis_vaje"] ?? "");
+$tip_vaje = $_POST["tip_vaje"] ?? "moc";
 
 // Preverim obvezna polja
 if ($ime === "" || $skupina === "") {
@@ -40,15 +41,18 @@ if ($ime === "" || $skupina === "") {
     exit("Ime vaje in mišična skupina sta obvezna.");
 }
 
+if (!in_array($tip_vaje, ["moc", "kardio"], true)) {
+    exit("Neveljaven tip vaje.");
+}
+
 $id_uporabnik = (int)$_SESSION["id_uporabnik"];
 
-// INSERT INTO SQL v database
 $sql = "INSERT INTO vaja
-        (ime_vaje, misicna_skupina, opis_vaje, id_uporabnik)
-        VALUES (?, ?, ?, ?)";
+        (ime_vaje, misicna_skupina, opis_vaje, id_uporabnik, tip_vaje)
+        VALUES (?, ?, ?, ?, ?)";
 
 $stmt = $pdo->prepare($sql);
-$stmt->execute([$ime, $skupina, $opis, $id_uporabnik]);
+$stmt->execute([$ime, $skupina, $opis, $id_uporabnik, $tip_vaje]);
 
 // Vrnitev na glavno stran, da nisem na blank page.
 $_SESSION["uspesno_dodano"] = true;

@@ -104,11 +104,23 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fitnes zapisnik</title>
     
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo512.png">
+    <meta name="theme-color" content="#303030">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">    <script src="tema.js"></script>
+    <link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">    <script src="tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 </head>
+
+
+<script>
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("service-worker.js");
+    }
+</script>
+
 <body>
 <?php require __DIR__ . "/navbar.php"; ?>
 
@@ -267,6 +279,18 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                         </div>
 
                         <div class="mb-3">
+                            <label for="tip_vaje" class="form-label">Tip vaje</label>
+
+                            <select class="form-select"
+                                    id="tip_vaje"
+                                    name="tip_vaje" 
+                                    required>
+                                <option value="moc">Trening moči</option>
+                                <option value="kardio">Kardio</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
                             <label for="misicna_skupina" class="form-label">
                                 Mišična skupina
                             </label>
@@ -326,7 +350,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?php foreach ($vaje as $vaja): ?>
                     <?php
                         $stmtZapisi = $pdo->prepare(
-                        "SELECT id_zapis, datum, teza_kg, opis
+                        "SELECT id_zapis, datum, teza_kg, trajanje_min, naklon_pct, kcal, opis
                         FROM zapis_vaje
                         WHERE id_uporabnik = ? AND id_vaja = ?
                         ORDER BY datum DESC, id_zapis DESC"
@@ -492,21 +516,67 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                         required>
                 </div>
 
-                <!-- Teža -->
-                <div class="mb-3">
-                    <label for="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
-                        class="form-label">
-                        Teža (kg)
-                    </label>
+                <?php if ($vaja["tip_vaje"] === "kardio"): ?>
+                    <!-- Trajanje -->
+                    <div class="mb-3">
+                        <label for="trajanje<?= (int)$vaja['id_vaja'] ?>" class="form-label">
+                            Trajanje (min)
+                        </label>
 
-                    <input type="number"
-                        id="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
-                        name="teza"
-                        class="form-control"
-                        min="0"
-                        step="0.5"
-                        required>
-                </div>
+                        <input type="number"
+                            id="trajanje<?= (int)$vaja['id_vaja'] ?>"
+                            name="trajanje_min"
+                            class="form-control"
+                            min="1"
+                            required>
+                    </div>
+
+                    <!-- Naklon -->
+                    <div class="mb-3">
+                        <label for="naklon<?= (int)$vaja['id_vaja'] ?>" class="form-label">
+                            Naklon (%) – neobvezno
+                        </label>
+
+                        <input type="number"
+                            id="naklon<?= (int)$vaja['id_vaja'] ?>"
+                            name="naklon_pct"
+                            class="form-control"
+                            min="0"
+                            max="100"
+                            step="0.1">
+                    </div>
+
+                    <!-- Kalorije -->
+                    <div class="mb-3">
+                        <label for="kcal<?= (int)$vaja['id_vaja'] ?>" class="form-label">
+                            Kalorije (kcal) – neobvezno
+                        </label>
+
+                        <input type="number"
+                            id="kcal<?= (int)$vaja['id_vaja'] ?>"
+                            name="kcal"
+                            class="form-control"
+                            min="0">
+                    </div>
+
+                <?php else: ?>
+
+                    <!-- Teža -->
+                    <div class="mb-3">
+                        <label for="tezaVaja<?= (int)$vaja['id_vaja'] ?>" class="form-label">
+                            Teža (kg)
+                        </label>
+
+                        <input type="number"
+                            id="tezaVaja<?= (int)$vaja['id_vaja'] ?>"
+                            name="teza"
+                            class="form-control"
+                            min="0"
+                            step="0.5"
+                            required>
+                    </div>
+
+                <?php endif; ?>
 
                 <!-- Opis -->
                 <div class="mb-3">
@@ -542,7 +612,13 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                 <thead>
                                     <tr>
                                         <th>Datum</th>
-                                        <th>Teža (kg)</th>
+                                        <?php if ($vaja["tip_vaje"] === "kardio"): ?>
+                                            <th>Trajanje (min)</th>
+                                            <th>Naklon (%)</th>
+                                            <th>Kcal</th>
+                                        <?php else: ?>
+                                            <th>Teža (kg)</th>
+                                        <?php endif; ?>
                                         <th>Opis</th>
                                         <th>Dejanje</th>
                                     </tr>
@@ -552,7 +628,13 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                     <?php foreach ($zgodovina as $zapis): ?>
                                         <tr>
                                             <td><?= htmlspecialchars($zapis["datum"]) ?></td>
-                                            <td><?= htmlspecialchars($zapis["teza_kg"]) ?> kg</td>
+                                            <?php if ($vaja["tip_vaje"] === "kardio"): ?>
+                                                <td><?= htmlspecialchars($zapis["trajanje_min"]) ?> min</td>
+                                                <td><?= htmlspecialchars($zapis["naklon_pct"] ?? "–") ?></td>
+                                                <td><?= htmlspecialchars($zapis["kcal"] ?? "–") ?></td>
+                                            <?php else: ?>
+                                                <td><?= htmlspecialchars($zapis["teza_kg"]) ?> kg</td>
+                                            <?php endif; ?>
                                             <td><?= htmlspecialchars($zapis["opis"] ?? "") ?></td>
                                             
                                             <td>
@@ -623,7 +705,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                                         name="id_vaja"
                                                         value="<?= (int)$vaja['id_vaja'] ?>">
 
-                                    <!-- Funkcija return vsebuje vso kodo, da te še enkrat vpraša če želiš potrditi kar počneš. -->
+                                                    <!-- Funkcija return vsebuje vso kodo, da te še enkrat vpraša če želiš potrditi kar počneš. -->
                                                     <button type="submit"
                                                             class="btn btn-danger btn-sm"
                                                             onclick="return confirm('Ali res želiš izbrisati ta trening?');">
@@ -645,6 +727,24 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 <h5 class="mt-4">Graf napredka</h5>
 
                 <div class="card p-3 mb-4">
+
+                <?php if ($vaja["tip_vaje"] === "kardio"): ?>
+
+                    <label for="meritevGraf<?= (int)$vaja['id_vaja'] ?>"
+                        class="form-label">
+                        Prikaz meritve
+                    </label>
+
+                    <select id="meritevGraf<?= (int)$vaja['id_vaja'] ?>"
+                            class="form-select graf-meritev mb-3">
+
+                        <option value="trajanja">Trajanje (min)</option>
+                        <option value="nakloni">Naklon (%)</option>
+                        <option value="kalorije">Kalorije (kcal)</option>
+
+                    </select>
+
+                <?php endif; ?> 
 
                     <canvas
                         id="grafVaja<?= (int)$vaja['id_vaja'] ?>"
@@ -674,10 +774,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
         </div>
     </section>
 </main>
-
-    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="iskanje.js"></script>
-    <script src="grafi.js"></script>
-</body>
+    <script src="grafi.js?v=<?= filemtime(__DIR__ . '/grafi.js') ?>"></script></body>
 </html>

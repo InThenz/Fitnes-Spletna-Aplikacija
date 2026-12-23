@@ -8,10 +8,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const canvas = collapse.querySelector('canvas[id^="grafVaja"]');
         const status = collapse.querySelector(".graf-status");
+        const meritev = collapse.querySelector(".graf-meritev");
 
         if (!canvas) return;
 
-        // Preprečimo ponovno nalaganje istega grafa
         if (Chart.getChart(canvas)) return;
 
         if (canvas.dataset.loading === "true") return;
@@ -26,20 +26,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
-            // Pridobimo podatke šele ob odprtju vaje
+            // Lazy loading podatkov
             const odgovor = await fetch(
                 "graf-podatki.php?id_vaja=" + encodeURIComponent(idVaja),
                 { cache: "no-store" }
             );
 
             if (!odgovor.ok) {
-                throw new Error("Napaka pri nalaganju podatkov.");
+                throw new Error("Napaka HTTP: " + odgovor.status);
             }
 
             const podatki = await odgovor.json();
 
-            // Če je uporabnik vmes zaprl vajo,
-            // graf ustvarimo ob naslednjem odprtju
             if (!collapse.classList.contains("show")) return;
 
             if (podatki.datumi.length === 0) {
@@ -49,7 +47,29 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            // Preverimo trenutno temo
+            // Oznake posameznih meritev
+            const oznake = {
+                teze: "Teža (kg)",
+                trajanja: "Trajanje (min)",
+                nakloni: "Naklon (%)",
+                kalorije: "Kalorije (kcal)"
+            };
+
+            const kljuc = meritev ? meritev.value : "teze";
+
+            // Pretvorimo podatke v številke, NULL pa ohranimo
+            function vrednosti(izbira) {
+
+                if (!Array.isArray(podatki[izbira])) {
+                    throw new Error("Manjkajo podatki: " + izbira);
+                }
+
+                return podatki[izbira].map(vrednost =>
+                    vrednost === null ? null : Number(vrednost)
+                );
+            }
+
+            // Prilagoditev trenutni temi
             const temnaTema =
                 document.documentElement.getAttribute("data-bs-theme") === "dark";
 
@@ -58,15 +78,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? "rgba(255,255,255,0.15)"
                 : "rgba(0,0,0,0.1)";
 
-            // Ustvarimo Chart.js graf
-            new Chart(canvas, {
+            // Ustvarimo graf
+            const graf = new Chart(canvas, {
+
                 type: "line",
 
                 data: {
                     labels: podatki.datumi,
                     datasets: [{
-                        label: "Teža (kg)",
-                        data: podatki.teze,
+                        label: oznake[kljuc],
+                        data: vrednosti(kljuc),
                         borderColor: "#0d6efd",
                         backgroundColor: "rgba(13,110,253,0.1)",
                         borderWidth: 2,
@@ -102,6 +123,26 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             });
 
+            // Spreminjanje meritve pri kardio vajah
+            if (meritev) {
+
+                meritev.addEventListener("change", function () {
+
+                    const izbira = meritev.value;
+
+                    graf.data.datasets[0].label = oznake[izbira];
+                    graf.data.datasets[0].data = vrednosti(izbira);
+
+                    graf.update();
+
+                    if (status) {
+                        status.textContent = podatki[izbira].every(v => v === null)
+                            ? "Za to meritev še ni podatkov."
+                            : "";
+                    }
+                });
+            }
+
             if (status) {
                 status.textContent = "";
             }
@@ -119,8 +160,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Ko uporabnik odpre posamezno vajo
-    seznam.addEventListener("shown.bs.collapse", (dogodek) => {
+    // Nalaganje grafa ob odprtju vaje
+    seznam.addEventListener("shown.bs.collapse", function (dogodek) {
 
         const collapse = dogodek.target;
 
