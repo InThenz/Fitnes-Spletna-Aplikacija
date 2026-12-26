@@ -33,7 +33,7 @@ main {
 /* Kartice vaj */
 .accordion-item {
     border: 1px solid var(--bs-border-color);
-    border-radius: 12px !important;
+    border-radius: 6px !important;
     overflow: hidden;
     margin-bottom: 12px;
     background-color: var(--bs-body-bg);
@@ -191,9 +191,178 @@ main {
 .accordion-button,
 .alert,
 .modal-content {
-    border-radius: 4px !important;
+    border-radius: 6px !important;
+}
+
+
+/* Naslov dashboarda */
+.dashboard-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin-bottom: 0;
+}
+
+/* Statistične kartice */
+.stat-card {
+    border-radius: 6px !important;
+    border: 1px solid var(--bs-border-color);
+    background-color: #ffffff;
+}
+
+.stat-exercise {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.stat-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Oznaka statistike */
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.75rem;
+}
+
+/* Številčna vrednost */
+.stat-value {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 0;
+}
+
+/* Statistika v temni temi */
+[data-bs-theme="dark"] .stat-card {
+    background-color: #262626;
+}
+
+[data-bs-theme="dark"] .stat-value {
+    color: #ff8015;
+}
+
+.dashboard {
+    max-width: 1440px;
+    padding-left: clamp(16px, 3vw, 40px);
+    padding-right: clamp(16px, 3vw, 40px);
 }
 
 
 
+/* Mreža vaj */
+#dinamicneVaje {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+/* Kartice posameznih vaj */
+#dinamicneVaje > .accordion-item {
+    margin-bottom: 0;
+    min-width: 0;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 6px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Glava kartice */
+.vaja-glava {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.vaja-ime {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.vaja-skupina {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--bs-secondary-color);
+}
+
+#dinamicneVaje .accordion-button {
+    padding: 1.5rem;
+}
+
+/* Temna tema */
+[data-bs-theme="dark"] #dinamicneVaje > .accordion-item {
+    background-color: #262626;
+}
+
+/* Postavitev za večje zaslone */
+@media (min-width: 992px) {
+
+    #dinamicneVaje {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Odprta vaja zavzame obe koloni */
+    #dinamicneVaje > .accordion-item:has(> .accordion-collapse.show),
+    #dinamicneVaje > .accordion-item:has(> .accordion-collapse.collapsing) {
+        grid-column: 1 / -1;
+    }
+}
+
+.stat-icon {
+    font-size: 1.6rem;
+    color: var(--bs-primary);
+}
+
+[data-bs-theme="dark"] .accordion-button::after {
+    filter: brightness(0) saturate(100%) invert(60%) sepia(95%)
+            saturate(2000%) hue-rotate(350deg);
+}
+
+
+/* Ikone posameznih vaj */
+.vaja-ikona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: 16px;
+    border-radius: 4px;
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-primary);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+
+/* Navigacijske vrstice stranskega menija */
+.offcanvas .list-group-item {
+    background-color: transparent;
+    border: none;
+    padding: 14px 10px;
+    border-radius: 4px;
+}
+
+.offcanvas .list-group-item-action:hover {
+    background-color: var(--bs-secondary-bg);
+}
+
+.offcanvas .list-group-item i {
+    font-size: 1.15rem;
+}
+
+
+.vaja-statistika {
+    background-color: var(--bs-tertiary-bg) !important;
+    border: solid 1px var(--bs-border-color);
+}
+
+.vaja-statistika h4 {
+    color: var(--bs-primary);
+    font-weight: 600;
+}
 

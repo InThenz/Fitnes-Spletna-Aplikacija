@@ -6,11 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const gumb = document.getElementById("gumbTema");
 
     function osveziGumb() {
-        if (!gumb) return;
+    if (!gumb) return;
 
-        const temna = document.documentElement.getAttribute("data-bs-theme") === "dark";
+    const temna = document.documentElement.getAttribute("data-bs-theme") === "dark";
 
-        gumb.textContent = temna ? "☀️ Svetli način" : "🌙 Temni način";
+    gumb.innerHTML = temna
+        ? '<i class="bi bi-sun me-2" aria-hidden="true"></i> Svetli način'
+        : '<i class="bi bi-moon-stars me-2" aria-hidden="true"></i> Temni način';
     }
 
     function posodobiBarveGrafov() {
@@ -32,6 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 graf.options.scales[os].ticks.color = barvaBesedila;
                 graf.options.scales[os].grid.color = barvaMreze;
             });
+
+            graf.data.datasets[0].borderColor = temna ? "#ff8015" : "#0d6efd";
+            graf.data.datasets[0].backgroundColor = temna
+                ? "rgba(255,128,21,0.1)"
+                : "rgba(13,110,253,0.1)";
 
             graf.update("none");
         });

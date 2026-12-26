@@ -109,8 +109,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
     <meta name="theme-color" content="#303030">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">    <script src="assets/js/tema.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">    <link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">    <script src="assets/js/tema.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 </head>
 
@@ -124,7 +123,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 <body>
 <?php require __DIR__ . "/navbar.php"; ?>
 
-    <main class="container mt-4">
+    <main class="container dashboard mt-4">
         <?php if (!empty($_SESSION["uspesno_shranjeno"])): ?>
             <div class="alert alert-success" role="alert">
                 Trening je bil uspešno shranjen!
@@ -172,51 +171,73 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
             <?php unset($_SESSION["uspesno_vaja_izbrisana"]); ?>
         <?php endif; ?>
 
-    <div class="d-flex justify-content-between align-items-center gap-2 mb-4">
-        <h1 class="h4 mb-0">Pregled aktivnosti</h1>
-    </div>
-
-    <div class="row g-3 mb-4">
-
-        <!-- Število vaj -->
-        <div class="col-12 col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <p class="text-body-secondary mb-2">Moje vaje</p>
-                    <h2 class="mb-0"><?= $steviloVaj ?></h2>
-                </div>
-            </div>
+        <div class="mb-4">
+            <h1 class="dashboard-title">Pregled aktivnosti</h1>
         </div>
 
-        <!-- Število treningov -->
-        <div class="col-12 col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <p class="text-body-secondary mb-2">Treningi</p>
-                    <h2 class="mb-0"><?= $steviloTreningov ?></h2>
+        <div class="row g-3 mb-4">
+
+            <!-- Število vaj -->
+            <div class="col-6 col-md-4">
+                <div class="card stat-card h-100">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="stat-label">Moje vaje</span>
+                            <i class="bi bi-activity stat-icon" aria-hidden="true"></i>
+                        </div>
+
+                        <p class="stat-value"><?= $steviloVaj ?></p>
+
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Zadnji trening -->
-        <div class="col-12 col-md-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <p class="text-body-secondary mb-2">Zadnji trening</p>
+            <!-- Število treningov -->
+            <div class="col-6 col-md-4">
+                <div class="card stat-card h-100">
+                    <div class="card-body">
 
-                    <?php if ($zadnjiTrening): ?>
-                        <h5>
-                            <?= htmlspecialchars($zadnjiTrening["ime_vaje"]) ?>
-                        </h5>
-                        <small class="text-body-secondary">
-                            <?= date("d. m. Y", strtotime($zadnjiTrening["datum"])) ?>
-                        </small>
-                    <?php else: ?>
-                        <p class="mb-0">Še ni zabeleženih treningov.</p>
-                    <?php endif; ?>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="stat-label">Treningi</span>
+                            <i class="bi bi-clipboard-data stat-icon" aria-hidden="true"></i>
+                        </div>
+
+                        <p class="stat-value"><?= $steviloTreningov ?></p>
+
+                    </div>
                 </div>
             </div>
-        </div>
+
+                    <!-- Zadnji trening -->
+            <div class="col-12 col-md-4">
+                <div class="card stat-card h-100">
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="stat-label">Zadnji trening</span>
+                            <i class="bi bi-calendar-check stat-icon" aria-hidden="true"></i>
+                        </div>
+
+                        <?php if ($zadnjiTrening): ?>
+
+                            <p class="stat-exercise">
+                                <?= htmlspecialchars($zadnjiTrening["ime_vaje"]) ?>
+                            </p>
+
+                            <small class="text-body-secondary">
+                                <?= date("d. m. Y", strtotime($zadnjiTrening["datum"])) ?>
+                            </small>
+
+                        <?php else: ?>
+
+                            <p class="mb-0">Še ni zabeleženih treningov.</p>
+
+                        <?php endif; ?>
+
+                    </div>
+                </div>
+            </div>
 
         <section>
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -239,14 +260,15 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                     </button>
 
                     <!-- Dodajanje vaje -->
-                    <button class="btn btn-outline-secondary"
+                    <button class="btn btn-primary"
                             type="button"
                             data-bs-toggle="collapse"
                             data-bs-target="#dodajVajo"
                             aria-expanded="false"
                             aria-controls="dodajVajo">
 
-                        + Dodaj vajo
+                        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
+                        Dodaj vajo
 
                     </button>
 
@@ -363,7 +385,30 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
                         $zgodovina = $stmtZapisi->fetchAll(PDO::FETCH_ASSOC);
 
+                        // Statistika posamezne vaje
+                        $zadnjaVrednost = null;
+                        $najboljsaVrednost = null;
+
+                        if (!empty($zgodovina)) {
+
+                            if ($vaja["tip_vaje"] === "kardio") {
+
+                                $zadnjaVrednost = $zgodovina[0]["trajanje_min"];
+                                $najboljsaVrednost = max(array_column($zgodovina, "trajanje_min"));
+
+                            } else {
+
+                                $zadnjaVrednost = $zgodovina[0]["teza_kg"];
+                                $najboljsaVrednost = max(array_column($zgodovina, "teza_kg"));
+
+                            }
+                        }
+
+                        $enota = $vaja["tip_vaje"] === "kardio" ? "min" : "kg";
+
                     ?>
+
+                    
 
                     <div class="accordion-item" data-id-vaja="<?= (int)$vaja['id_vaja'] ?>">
 
@@ -373,7 +418,29 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                     data-bs-toggle="collapse"
                                     data-bs-target="#vaja<?= (int)$vaja['id_vaja'] ?>">
 
-                                <?= htmlspecialchars($vaja["ime_vaje"]) ?>
+                                <span class="vaja-ikona" aria-hidden="true">
+
+                                    <?php if ($vaja["tip_vaje"] === "kardio"): ?>
+
+                                        <i class="bi bi-heart-pulse"></i>
+
+                                    <?php else: ?>
+
+                                        <i class="bi bi-lightning-charge"></i>
+
+                                    <?php endif; ?>
+
+                                </span>
+
+                                <span class="vaja-glava">
+                                    <span class="vaja-ime">
+                                        <?= htmlspecialchars($vaja["ime_vaje"]) ?>
+                                    </span>
+
+                                    <span class="vaja-skupina">
+                                        <?= htmlspecialchars($vaja["misicna_skupina"]) ?>
+                                    </span>
+                                </span>
 
                             </button>
                         </h3>
@@ -480,15 +547,15 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?= htmlspecialchars($vaja["opis_vaje"] ?? "") ?>
             </p>
 
-            <button class="btn btn-outline-secondary bg-transparent text-body w-100 mt-4 d-flex justify-content-between"
+            <button class="btn btn-primary w-100 mt-4"
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#dodajTrening<?= (int)$vaja['id_vaja'] ?>"
                     aria-expanded="false"
                     aria-controls="dodajTrening<?= (int)$vaja['id_vaja'] ?>">
 
-                <span>Dodaj trening</span>
-                <span aria-hidden="true">+</span>
+                <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>
+                Dodaj trening
 
             </button>
 
@@ -597,6 +664,49 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
             </form>
             </div> <!-- Konec collapse za dodajanje treninga -->
 
+                    <div class="row g-3 mt-2 mb-4">
+
+                        <div class="col-6">
+                            <div class="card vaja-statistika h-100">
+                                <div class="card-body">
+
+                                    <p class="text-body-secondary mb-2">
+                                        <?= $vaja["tip_vaje"] === "kardio"
+                                            ? "Zadnje trajanje" : "Zadnja teža" ?>
+                                    </p>
+
+                                    <h4 class="mb-0">
+                                        <?= $zadnjaVrednost !== null
+                                            ? htmlspecialchars($zadnjaVrednost) . " " . $enota
+                                            : "–" ?>
+                                    </h4>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="card vaja-statistika h-100">
+                                <div class="card-body">
+
+                                    <p class="text-body-secondary mb-2">
+                                        <i class="bi bi-trophy me-1" aria-hidden="true"></i>
+
+                                        <?= $vaja["tip_vaje"] === "kardio"
+                                            ? "Najdaljše trajanje" : "Osebni rekord" ?>
+                                    </p>
+
+                                    <h4 class="mb-0">
+                                        <?= $najboljsaVrednost !== null
+                                            ? htmlspecialchars($najboljsaVrednost) . " " . $enota
+                                            : "–" ?>
+                                    </h4>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                         
                     <h5 class="mt-4">Zgodovina treningov</h5>
 
@@ -607,8 +717,8 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                         </p>
 
                     <?php else: ?>
-                        <div class="table-responsive align-middle">
-                            <table class="table table-striped">
+                        <div class="table-responsive border rounded-1">
+                            <table class="table table-striped align-middle mb-0">
                                 <thead>
                                     <tr>
                                         <th>Datum</th>
@@ -627,7 +737,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                 <tbody>
                                     <?php foreach ($zgodovina as $zapis): ?>
                                         <tr>
-                                            <td><?= htmlspecialchars($zapis["datum"]) ?></td>
+                                            <td><?= date("d. m. Y", strtotime($zapis["datum"])) ?></td>
                                             <?php if ($vaja["tip_vaje"] === "kardio"): ?>
                                                 <td><?= htmlspecialchars($zapis["trajanje_min"]) ?> min</td>
                                                 <td><?= htmlspecialchars($zapis["naklon_pct"] ?? "–") ?></td>
@@ -640,10 +750,14 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                             <td>
                                                 
                                             <button type="button"
-                                                    class="btn btn-outline-primary btn-sm mb-2"
+                                                    class="btn btn-outline-primary btn-sm"
                                                     data-bs-toggle="collapse"
-                                                    data-bs-target="#uredi<?= (int)$zapis['id_zapis'] ?>">
-                                                Uredi
+                                                    data-bs-target="#uredi<?= (int)$zapis['id_zapis'] ?>"
+                                                    aria-label="Uredi trening"
+                                                    title="Uredi trening">
+
+                                                <i class="bi bi-pencil" aria-hidden="true"></i>
+
                                             </button>
 
                                             <div class="collapse mt-2 mb-3"
@@ -692,8 +806,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
                                             </div>
 
-                                                <form action="izbrisi-zapis.php" method="POST">
-
+                                                <form action="izbrisi-zapis.php" method="POST" class="d-inline">
                                                     <input type="hidden"
                                                         name="csrf_token"
                                                         value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
@@ -707,9 +820,13 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
                                                     <!-- Funkcija return vsebuje vso kodo, da te še enkrat vpraša če želiš potrditi kar počneš. -->
                                                     <button type="submit"
-                                                            class="btn btn-danger btn-sm"
-                                                            onclick="return confirm('Ali res želiš izbrisati ta trening?');">
-                                                        Izbriši
+                                                            class="btn btn-outline-danger btn-sm"
+                                                            onclick="return confirm('Ali res želiš izbrisati ta trening?');"
+                                                            aria-label="Izbriši trening"
+                                                            title="Izbriši trening">
+
+                                                        <i class="bi bi-trash" aria-hidden="true"></i>
+
                                                     </button>
                                                 </form>
                                             </td>
@@ -722,8 +839,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
                     <?php endif; ?>
 
-                    <?php if (!empty($zgodovina)): ?>
-
+                <?php if (!empty($zgodovina)): ?>
                 <h5 class="mt-4">Graf napredka</h5>
 
                 <div class="card p-3 mb-4">

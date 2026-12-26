@@ -88,8 +88,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     datasets: [{
                         label: oznake[kljuc],
                         data: vrednosti(kljuc),
-                        borderColor: "#0d6efd",
-                        backgroundColor: "rgba(13,110,253,0.1)",
+                        borderColor: temnaTema ? "#ff8015" : "#0d6efd",
+                        backgroundColor: temnaTema
+                            ? "rgba(255,128,21,0.1)"
+                            : "rgba(13,110,253,0.1)",
                         borderWidth: 2,
                         tension: 0.3,
                         pointRadius: 5,

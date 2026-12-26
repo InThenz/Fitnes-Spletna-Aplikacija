@@ -1,33 +1,23 @@
 <?php
+require_once __DIR__ . "/db.php";
+
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
-// Preverimo, ali ima uporabnik povezan Google račun
-$stmtGoogle = $pdo->prepare(
-    "SELECT google_id FROM uporabnik WHERE id_uporabnik = ?"
+// Preverimo povezavo z Googlom in stanje 2FA
+$stmt = $pdo->prepare(
+    "SELECT google_id, email_2fa
+     FROM uporabnik
+     WHERE id_uporabnik = ?"
 );
 
-$stmtGoogle->execute([$_SESSION["id_uporabnik"]]);
+$stmt->execute([$_SESSION["id_uporabnik"]]);
 
-$googlePovezan = !empty($stmtGoogle->fetchColumn());
+$nastavitve = $stmt->fetch(PDO::FETCH_ASSOC);
 
-require_once __DIR__ . "/db.php";
-
-$ima2FA = false;
-
-if (isset($_SESSION["id_uporabnik"])) {
-
-    $stmt2FA = $pdo->prepare(
-        "SELECT email_2fa
-         FROM uporabnik
-         WHERE id_uporabnik = ?"
-    );
-
-    $stmt2FA->execute([$_SESSION["id_uporabnik"]]);
-
-    $ima2FA = (bool) $stmt2FA->fetchColumn();
-}
+$googlePovezan = !empty($nastavitve["google_id"]);
+$ima2FA = !empty($nastavitve["email_2fa"]);
 ?>
 
 <nav class="navbar bg-body border-bottom">
@@ -38,13 +28,15 @@ if (isset($_SESSION["id_uporabnik"])) {
         </a>
 
         <!-- Hamburger gumb -->
-        <button class="navbar-toggler" type="button"
+        <button class="btn"
+                type="button"
                 data-bs-toggle="offcanvas"
                 data-bs-target="#glavnaNavigacija"
                 aria-controls="glavnaNavigacija"
                 aria-label="Odpri navigacijo">
 
-            <span class="navbar-toggler-icon"></span>
+            <i class="bi bi-list fs-3" aria-hidden="true"></i>
+
         </button>
 
         <!-- Stranski meni -->
@@ -65,76 +57,112 @@ if (isset($_SESSION["id_uporabnik"])) {
                 </button>
             </div>
 
-            <div class="offcanvas-body d-flex flex-column gap-2">
+            <div class="offcanvas-body d-flex flex-column">
 
-                <!-- Dark Mode -->
-                <button type="button"
-                        id="gumbTema"
-                        class="btn btn-outline-secondary">
-                    🌙 Temni način
-                </button>
+                <!-- Aplikacija -->
+                <small class="text-body-secondary mb-2">
+                    APLIKACIJA
+                </small>
 
-                <!-- PDF poročilo -->
-                <a href="porocilo-pdf.php"
-                   class="btn btn-outline-primary">
-                    Prenesi PDF
-                </a>
+                <div class="list-group list-group-flush">
 
-                <!-- Administracija -->
-                <?php if ($jeAdmin ?? false): ?>
-                    <a href="admin.php"
-                       class="btn btn-outline-primary">
-                        Administracija
-                    </a>
-                <?php endif; ?>
+                    <button type="button"
+                            id="gumbTema"
+                            class="list-group-item list-group-item-action">
+                        Temni način
+                    </button>
 
-                <?php if ($ima2FA): ?>
-
-                    <a href="nastavitve-2fa.php" class="btn btn-outline-success">
-                        2FA aktivirana
+                    <a href="porocilo-pdf.php"
+                       class="list-group-item list-group-item-action">
+                        <i class="bi bi-file-earmark-pdf me-2" aria-hidden="true"></i>
+                        Prenesi PDF
                     </a>
 
-                <?php else: ?>
+                </div>
 
-                    <a href="nastavitve-2fa.php" class="btn btn-outline-primary">
-                        Aktiviraj 2FA
-                    </a>
+                <hr>
 
-                <?php endif; ?>
+                <!-- Račun in varnost -->
+                <small class="text-body-secondary mb-2">
+                    RAČUN IN VARNOST
+                </small>
 
-                <?php if ($googlePovezan): ?>
+                <div class="list-group list-group-flush">
 
-                    <div class="alert alert-success text-center mb-0">
-                        ✓ Google račun povezan
-                    </div>
+                    <!-- Google račun -->
+                    <?php if ($googlePovezan): ?>
 
-                <?php else: ?>
+                        <div class="list-group-item text-success">
+                            <i class="bi bi-google me-2" aria-hidden="true"></i>
+                            Google račun povezan
+                            <i class="bi bi-check-circle ms-1" aria-hidden="true"></i>
+                        </div>
 
-                    <form action="google-prijava.php" method="POST">
+                    <?php else: ?>
 
-                        <input type="hidden"
-                            name="csrf_token"
-                            value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                        <form action="google-prijava.php" method="POST">
 
-                        <button type="submit"
-                                class="btn btn-outline-secondary w-100">
-                            Poveži Google račun
-                        </button>
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
-                    </form>
+                            <button type="submit"
+                                    class="list-group-item list-group-item-action">
+                                <i class="bi bi-google me-2" aria-hidden="true"></i>
+                                Poveži Google račun
+                            </button>
 
-                <?php endif; ?>
+                        </form>
+
+                    <?php endif; ?>
+
+                    <!-- 2FA -->
+                    <?php if ($ima2FA): ?>
+
+                        <a href="nastavitve-2fa.php"
+                           class="list-group-item list-group-item-action text-success">
+                            <i class="bi bi-shield-check me-2" aria-hidden="true"></i>
+                            2FA aktivirana
+                        </a>
+
+                    <?php else: ?>
+
+                        <a href="nastavitve-2fa.php"
+                           class="list-group-item list-group-item-action">
+                            <i class="bi bi-shield-lock me-2" aria-hidden="true"></i>
+                            Aktiviraj 2FA
+                        </a>
+
+                    <?php endif; ?>
+
+                    <!-- Administracija -->
+                    <?php if ($jeAdmin ?? false): ?>
+
+                        <a href="admin.php"
+                           class="list-group-item list-group-item-action">
+                            <i class="bi bi-gear me-2" aria-hidden="true"></i>
+                            Administracija
+                        </a>
+
+                    <?php endif; ?>
+
+                </div>
 
                 <!-- Odjava -->
                 <form action="odjava.php" method="POST" class="mt-auto">
 
+                    <hr>
+
                     <input type="hidden"
                            name="csrf_token"
-                           value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+                           value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
                     <button type="submit"
-                            class="btn btn-outline-danger w-100">
+                            class="list-group-item list-group-item-action text-danger w-100">
+
+                        <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>
                         Odjava
+
                     </button>
 
                 </form>
