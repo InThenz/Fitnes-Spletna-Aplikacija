@@ -13,8 +13,9 @@ $client->setClientSecret(getenv("GOOGLE_CLIENT_SECRET"));
 if ($_SERVER["HTTP_HOST"] === "localhost:8000") {
     $client->setRedirectUri("http://localhost:8000/google-callback.php");
 } else {
-    $client->setRedirectUri("https://kreacijskipravokotnik.tail69edf7.ts.net/google-callback.php");
+    $client->setRedirectUri("https://fitneszapisnik.tail69edf7.ts.net/google-callback.php");
 }
+
 // Podatki, ki jih želimo pridobiti od Googla
 $client->addScope("openid");
 $client->addScope("email");

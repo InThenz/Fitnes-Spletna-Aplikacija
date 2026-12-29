@@ -8,6 +8,7 @@ services:
         FROM php:8.4-apache
         RUN apt-get update && apt-get install -y unzip && docker-php-ext-install pdo_mysql && rm -rf /var/lib/apt/lists/*
         COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+        RUN cp /usr/local/etc/php/php.ini-production /usr/local/etc/php/php.ini
 
     restart: unless-stopped # Omogoča, da se zabojnik ponovno zažene v primeru napake, razen če ga uporabnik ročno ustavi
     environment:
@@ -15,8 +16,10 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
       SMTP_EMAIL: ${SMTP_EMAIL}
       SMTP_PASSWORD: ${SMTP_PASSWORD}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "8000:80" # Poveže notranja vrata 80 (Apache privzeta vrata) na zunanja vrata 8000, kar omogoča dostop do spletne strani preko brskalnika na http://localhost:8000. Predpona "127.0.0.1" spletni strežnik zaščiti, da se nanj ni možno povezati iz kakšne druge naprave na omrežju, na katerega je računalnik priklopljen
+      - "127.0.0.1:8000:80" # Poveže notranja vrata 80 (Apache privzeta vrata) na zunanja vrata 8000, kar omogoča dostop do spletne strani preko brskalnika na http://localhost:8000. Predpona "127.0.0.1" spletni strežnik zaščiti, da se nanj ni možno povezati iz kakšne druge naprave na omrežju, na katerega je računalnik priklopljen
     volumes:
       - ./www:/var/www/html/ # Poveže lokalno mapo './www' z glavno mapo spletnega strežnika znotraj zabojnika. V to mapo namestimo datoteke spletne aplikacije.
       
@@ -25,7 +28,7 @@ services:
     image: mysql:8 # Docker slika, ki se prenese iz https://hub.docker.com/_/mysql. Lahko uporabite različico, npr. mysql:8.0.41, ali pa 'mysql:latest' za najnovejšo različico
     restart: unless-stopped # Omogoča, da se zabojnik ponovno zažene v primeru napake, razen če ga uporabnik ročno ustavi
     environment:
-     - MYSQL_ROOT_PASSWORD=superVarnoGeslo # Nastavi geslo za root uporabnika. Priporočljivo je, da je to geslo varno in edinstveno
+     - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD} # Nastavi geslo za root uporabnika. Priporočljivo je, da je to geslo varno in edinstveno
     volumes:
       - ./mysql:/var/lib/mysql # Poveže lokalno mapo './mysql' z MySQL podatkovno mapo znotraj zabojnika, da se ohranijo podatki med ponovnimi zagoni
     #ports:

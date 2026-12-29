@@ -88,32 +88,47 @@ document.addEventListener("DOMContentLoaded", function () {
                     datasets: [{
                         label: oznake[kljuc],
                         data: vrednosti(kljuc),
-                        borderColor: temnaTema ? "#ff8015" : "#0d6efd",
+                        borderColor: temnaTema ? "#e88796" : "#0d6efd",
                         backgroundColor: temnaTema
-                            ? "rgba(255,128,21,0.1)"
+                            ? "rgba(232,135,150,0.1)"
                             : "rgba(13,110,253,0.1)",
                         borderWidth: 2,
                         tension: 0.3,
-                        pointRadius: 5,
+                        pointRadius: 3,
+                        pointHoverRadius: 6,
                         fill: true
                     }]
                 },
 
                 options: {
                     responsive: true,
+                    maintainAspectRatio: false,
 
                     scales: {
-                        x: {
-                            ticks: { color: barvaBesedila },
-                            grid: { color: barvaMreze }
+                    x: {
+                        ticks: {
+                            color: barvaBesedila,
+                            maxTicksLimit: 5,
+                            maxRotation: 0,
+                            autoSkip: true
                         },
-
-                        y: {
-                            beginAtZero: false,
-                            ticks: { color: barvaBesedila },
-                            grid: { color: barvaMreze }
+                        grid: {
+                            display: false,
+                            color: barvaMreze
                         }
                     },
+
+                    y: {
+                        beginAtZero: false,
+                        ticks: {
+                            color: barvaBesedila,
+                            maxTicksLimit: 6
+                        },
+                        grid: {
+                            color: barvaMreze
+                        }
+                    }
+                },
 
                     plugins: {
                         legend: {

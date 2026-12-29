@@ -67,7 +67,7 @@ function ustvariGraf(array $zapisi): string
         $datum = date("d.m.", strtotime($zapis["datum"]));
 
         $oznake .= sprintf(
-            '<circle cx="%.1F" cy="%.1F" r="4" fill="#ff8015"/>',
+            '<circle cx="%.1F" cy="%.1F" r="4" fill="#e88796"/>',
             $x, $y
         );
 
@@ -86,7 +86,7 @@ function ustvariGraf(array $zapisi): string
     $svg .= '<rect width="700" height="225" fill="white"/>';
     $svg .= '<line x1="50" y1="175" x2="650" y2="175" stroke="#cccccc"/>';
     $svg .= '<polyline points="' . implode(" ", $tocke) . '"
-             fill="none" stroke="#ff8015" stroke-width="3"/>';
+             fill="none" stroke="#e88796" stroke-width="3"/>';
     $svg .= $oznake;
     $svg .= '</svg>';
 

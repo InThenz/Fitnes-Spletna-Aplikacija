@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 graf.options.scales[os].grid.color = barvaMreze;
             });
 
-            graf.data.datasets[0].borderColor = temna ? "#ff8015" : "#0d6efd";
+            graf.data.datasets[0].borderColor = temna ? "#e88796" : "#0d6efd";
             graf.data.datasets[0].backgroundColor = temna
                 ? "rgba(255,128,21,0.1)"
                 : "rgba(13,110,253,0.1)";

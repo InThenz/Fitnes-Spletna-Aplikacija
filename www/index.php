@@ -861,13 +861,15 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                     </select>
 
                 <?php endif; ?> 
-
+                <div class="graf-container">
                     <canvas
                         id="grafVaja<?= (int)$vaja['id_vaja'] ?>"
                         data-id-vaja="<?= (int)$vaja['id_vaja'] ?>"
                         role="img"
                         aria-label="Graf napredka pri vaji <?= htmlspecialchars($vaja['ime_vaje'], ENT_QUOTES, 'UTF-8') ?>">
                     </canvas>
+                </div>
+                    
 
                     <p class="graf-status small text-body-secondary"
                     role="status"
