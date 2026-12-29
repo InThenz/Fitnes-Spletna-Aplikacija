@@ -76,6 +76,8 @@ main {
 
 /* Temna tema */
 [data-bs-theme="dark"] {
+    --app-gradient: linear-gradient(110deg, #30282d, #49313b, #603b49);
+
     --bs-body-bg: #303030;
     --bs-tertiary-bg: #303030;
     --bs-secondary-bg: #262626;
@@ -86,6 +88,18 @@ main {
 
     --bs-border-color: #454545;
     --bs-primary: #e88796;
+}
+
+/* Svetla tema */
+[data-bs-theme="light"] {
+    --app-gradient: linear-gradient(110deg, #d5e9fa, #b5d8f3, #91bee5);
+
+    --bs-body-bg: #f8f8f8;
+    --bs-tertiary-bg: #f2f2f2;
+    --bs-secondary-bg: #e9e9e9;
+
+    --bs-primary: #78a9d4;
+    --bs-primary-rgb: 120, 169, 212;
 }
 
 /* Kartice in accordion */
@@ -180,6 +194,9 @@ main {
     --bs-body-bg: #f8f8f8;
     --bs-tertiary-bg: #f2f2f2;
     --bs-secondary-bg: #e9e9e9;
+
+    --bs-primary: #78a9d4;
+    --bs-primary-rgb: 120, 169, 212;
 }
 
 /* Zaobljenost elementov */
@@ -335,7 +352,7 @@ main {
     width: 44px;
     height: 44px;
     margin-right: 16px;
-    border-radius: 4px;
+    border-radius: 6px;
     background-color: var(--bs-tertiary-bg);
     color: var(--bs-primary);
     font-size: 1.4rem;
@@ -348,7 +365,7 @@ main {
     background-color: transparent;
     border: none;
     padding: 14px 10px;
-    border-radius: 4px;
+    border-radius: 6px;
 }
 
 .offcanvas .list-group-item-action:hover {
@@ -382,4 +399,307 @@ main {
     .graf-container {
         height: 300px;
     }
+}
+
+.navbar-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+[data-bs-theme="dark"] .navbar-logo {
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+
+
+
+
+/* ==============================
+   PRIJAVA IN REGISTRACIJA
+   ============================== */
+
+.auth-page {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+
+    --auth-accent: #9ac7ed;
+    --auth-panel: #ffffff;
+    --auth-input: #f3f4f6;
+    --auth-button-text: #20364c;
+}
+
+[data-bs-theme="dark"] .auth-page {
+    --auth-accent: #e88796;
+    --auth-panel: #262626;
+    --auth-input: #303030;
+    --auth-button-text: #202020;
+}
+
+/* Glavni okvir */
+.auth-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 650px;
+    padding: 6px;
+    background-color: var(--auth-panel);
+    border-radius: 6px;
+    border: 1px solid var(--bs-border-color);
+    overflow: hidden;
+}
+
+/* Levi del */
+.auth-visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 45px;
+    border-radius: 6px;
+    color: #20364c;
+    background: var(--app-gradient);
+}
+
+/* Gradient v temnem načinu */
+[data-bs-theme="dark"] .auth-visual {
+    color: white;
+}
+
+/* Logotip */
+.auth-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+[data-bs-theme="dark"] .auth-logo {
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+/* Besedilo na levem delu */
+.auth-visual h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.auth-quote {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.auth-author {
+    font-size: 0.9rem;
+}
+
+/* Desni del */
+.auth-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px 60px;
+}
+
+.auth-title {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+}
+
+/* Preklop med prijavo in registracijo */
+.auth-tabs {
+    display: flex;
+    background-color: var(--auth-input);
+    border-radius: 6px;
+    padding: 4px;
+    margin-bottom: 32px;
+}
+
+.auth-tabs a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: var(--bs-secondary-color);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.auth-tabs a.active {
+    background-color: var(--auth-panel);
+    color: var(--bs-body-color);
+    border: 1px solid transparent;
+}
+
+/* Vnosna polja */
+.auth-content .form-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.auth-content .form-control {
+    background-color: var(--auth-input);
+    border: 1px solid var(--bs-border-color);
+    padding: 13px 15px;
+    min-height: 48px;
+    font-size: 16px;
+}
+
+.auth-content .form-control:focus {
+    border-color: var(--auth-accent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--auth-accent) 20%, transparent);
+}
+
+/* Glavni gumb */
+.auth-content .auth-submit {
+    background-color: var(--auth-accent);
+    border: 1px solid var(--auth-accent);
+    color: var(--auth-button-text);
+    padding: 13px;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-content .auth-submit:hover {
+    background-color: var(--auth-accent);
+    border-color: var(--auth-accent);
+    color: var(--auth-button-text);
+    filter: brightness(0.94);
+}
+
+/* Ločilna črta */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 24px 0;
+    color: var(--bs-secondary-color);
+    font-size: 0.85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--bs-border-color);
+}
+
+/* Google prijava */
+.auth-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px;
+}
+
+/* Mobilni prikaz */
+@media (max-width: 767px) {
+
+    .auth-page {
+        padding: 0;
+        align-items: flex-start;
+        background-color: var(--auth-panel);
+    }
+
+    .auth-container {
+    display: block;
+    min-height: 100dvh;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid var(--bs-border-color);
+}
+
+    .auth-visual {
+        height: 180px;
+        padding: 20px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+    }
+
+    .auth-logo {
+        width: 130px;
+        height: 130px;
+    }
+
+    .auth-visual-text {
+        display: none;
+    }
+
+    .auth-content {
+        padding: 32px 28px;
+        max-width: 500px;
+        margin: auto;
+    }
+
+    .auth-title {
+        display: none;
+    }
+
+    .auth-tabs {
+        margin-bottom: 26px;
+    }
+}
+
+.navbar {
+    background: var(--app-gradient) !important;
+}
+
+
+/* Glavni gumbi v svetli temi */
+[data-bs-theme="light"] .btn-primary {
+    --app-gradient: linear-gradient(110deg, #e1edf7, #cddff0);
+    --bs-btn-bg: #9ac7ed;
+    --bs-btn-border-color: #9ac7ed;
+    --bs-btn-color: #20364c;
+
+    --bs-btn-hover-bg: #86b9e3;
+    --bs-btn-hover-border-color: #86b9e3;
+    --bs-btn-hover-color: #20364c;
+
+    --bs-btn-active-bg: #78a9d4;
+    --bs-btn-active-border-color: #78a9d4;
+    --bs-btn-active-color: #20364c;
+}
+
+
+/* Outline gumbi v svetli temi */
+[data-bs-theme="light"] .btn-outline-primary {
+    --bs-btn-color: #396b94;
+    --bs-btn-border-color: #78a9d4;
+
+    --bs-btn-hover-bg: #9ac7ed;
+    --bs-btn-hover-border-color: #9ac7ed;
+    --bs-btn-hover-color: #20364c;
+
+    --bs-btn-active-bg: #78a9d4;
+    --bs-btn-active-border-color: #78a9d4;
+    --bs-btn-active-color: #20364c;
+}
+
+
+
+[data-bs-theme="light"] .form-control:focus,
+[data-bs-theme="light"] .form-select:focus {
+    border-color: #78a9d4;
+    box-shadow: 0 0 0 3px rgba(120, 169, 212, 0.25);
 }

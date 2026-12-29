@@ -23,8 +23,10 @@ $ima2FA = !empty($nastavitve["email_2fa"]);
 <nav class="navbar bg-body border-bottom">
     <div class="container">
 
-        <a class="navbar-brand fw-semibold" href="index.php">
-            Fitnes zapisnik
+        <a class="navbar-brand p-0" href="index.php">
+            <img src="assets/img/logo512.png"
+                alt="Fitnes zapisnik"
+                class="navbar-logo">
         </a>
 
         <!-- Hamburger gumb -->

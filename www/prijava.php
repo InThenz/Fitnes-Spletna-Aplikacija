@@ -24,25 +24,79 @@
 <html lang="sl" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Prijava | Fitnes zapisnik</title>
 
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="assets/img/logo512.png">
     <meta name="theme-color" content="#303030">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="assets/js/tema.js"></script>
-<link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>"></head>
-    <body>
-        <main class="container mt-5" style="max-width: 500px;">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-            <h2 class="mb-4">Prijava</h2>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <script src="assets/js/tema.js"></script>
+
+    <link rel="stylesheet"
+          href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- Levi del z logotipom in citatom -->
+        <div class="auth-visual">
+
+            <img src="assets/img/logo512.png"
+                 alt="Fitnes zapisnik"
+                 class="auth-logo">
+
+            <div class="auth-visual-text">
+
+                <h2>Spremljaj svoj<br>napredek.</h2>
+
+                <p class="auth-quote">
+                    <?= htmlspecialchars($citat) ?>
+                </p>
+
+                <?php if ($avtor !== ""): ?>
+                    <small class="auth-author">
+                        — <?= htmlspecialchars($avtor) ?>
+                    </small>
+                <?php endif; ?>
+
+            </div>
+
+        </div>
+
+        <!-- Prijavni obrazec -->
+        <div class="auth-content">
+
+            <h1 class="auth-title">Dobrodošel nazaj.</h1>
+
+            <nav class="auth-tabs" aria-label="Dostop do računa">
+                <a href="prijava.php"
+                   class="active"
+                   aria-current="page">
+                    Prijava
+                </a>
+
+                <a href="registracija.php">
+                    Registracija
+                </a>
+            </nav>
 
             <?php if (isset($_GET["napaka"])): ?>
+
                 <div class="alert alert-danger" role="alert">
                     Napačna e-pošta ali geslo.
                 </div>
+
             <?php endif; ?>
 
             <?php if (isset($_GET["napaka_2fa"])): ?>
@@ -57,50 +111,56 @@
             <form action="preveri-prijavo.php" method="POST">
 
                 <div class="mb-3">
-                    <label for="email" class="form-label">E-pošta</label>
+
+                    <label for="email" class="form-label">
+                        E-pošta
+                    </label>
+
                     <input type="email"
-                        id="email"
-                        name="email"
-                        class="form-control"
-                        autocomplete="email"
-                        required>
+                           id="email"
+                           name="email"
+                           class="form-control"
+                           autocomplete="email"
+                           required>
+
                 </div>
 
                 <div class="mb-3">
-                    <label for="geslo" class="form-label">Geslo</label>
+
+                    <label for="geslo" class="form-label">
+                        Geslo
+                    </label>
+
                     <input type="password"
-                        id="geslo"
-                        name="geslo"
-                        class="form-control"
-                        autocomplete="current-password"
-                        required>
+                           id="geslo"
+                           name="geslo"
+                           class="form-control"
+                           autocomplete="current-password"
+                           required>
+
                 </div>
 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit"
+                        class="btn auth-submit">
                     Prijavi se
                 </button>
 
             </form>
 
-            <div class="mt-3">
-                <a href="google-prijava.php" class="btn btn-outline-secondary">
-                    Nadaljuj z Googlom
-                </a>
-            </div>
+            <div class="auth-divider">ali</div>
 
-            <p class="mt-3">
-                Še nimaš računa?
-                <a href="registracija.php">Registriraj se</a>
-            </p>
+            <a href="google-prijava.php"
+               class="btn btn-outline-secondary auth-google">
 
+                <i class="bi bi-google" aria-hidden="true"></i>
 
-            <div class="card mt-4">
-                <div class="card-body text-center">
-                    <p class="quote-api"><?= htmlspecialchars($citat) ?></p>
-                    <small class="quote-api"><?= htmlspecialchars($avtor) ?></small>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </body>
+                Nadaljuj z Googlom
+
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
 </html>
