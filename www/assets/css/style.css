@@ -1,46 +1,270 @@
+/* Fitnes zapisnik – naloži za Bootstrapom. Definiram svojo spremenljivko za celoten html dokument --rob*/
+:root { --rob: 6px; }
 
-/* Osnovni izgled */
+/* Temi in barve gumbov določim z bootstrap taggom. Glede na barvo spletne strani se spremeni izgled pravilno */
+[data-bs-theme="light"] {
+    --app-gradient: linear-gradient(110deg, #d5e9fa, #b5d8f3, #91bee5);
+    --bs-body-bg: #f8f8f8;
+    --bs-tertiary-bg: #f2f2f2;
+    --bs-secondary-bg: #e9e9e9;
+    --bs-primary: #78a9d4;
+    --bs-primary-rgb: 120, 169, 212;
+    --gumb: #9ac7ed;
+    --gumb-hover: #86b9e3;
+    --gumb-aktiven: var(--bs-primary);
+    --gumb-tekst: #20364c;
+    --obroba-tekst: #396b94;
+    --obroba-aktivna: var(--gumb-aktiven);
+}
+
+[data-bs-theme="dark"] {
+    --app-gradient: linear-gradient(110deg, #30282d, #49313b, #603b49);
+    --bs-body-bg: #303030;
+    --bs-tertiary-bg: #303030;
+    --bs-secondary-bg: #262626;
+    --bs-body-color: #d1d0c5;
+    --bs-secondary-color: #b5b5b2;
+    --bs-secondary-color-rgb: 181, 181, 178;
+    --bs-border-color: #454545;
+    --bs-primary: #e88796;
+    --gumb: var(--bs-primary);
+    --gumb-hover: #dc7888;
+    --gumb-aktiven: #d57080;
+    --gumb-tekst: #262626;
+    --obroba-tekst: var(--bs-primary);
+    --obroba-aktivna: var(--gumb-hover);
+}
+
+/* Osnovna postavitev in obrazci. tukaj uporabim zgoraj zapisane spremenljivke 
+-apple-system omogoča uporabo sistemskega fonta od apple.*/
 body {
     font-family: system-ui, -apple-system, sans-serif;
     background-color: var(--bs-tertiary-bg);
 }
 
-
-.navbar {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+main { 
+    padding-bottom: 3rem; 
 }
 
-.navbar-brand {
-    font-size: 1.2rem;
+/* Vsem ttim poenotim border radius, ki je 6px zaradi zgornje root spremenjlivke. */
+.btn,
+.form-control,
+.form-select,
+.card,
+.accordion-item,
+.accordion-button,
+.alert,
+.modal-content {
+    border-radius: var(--rob);
+}
+
+/* Dodam notranje odmike pri vnašanju podatkov, dodam debelino gumba in spremenim barvo obrobe kartic */
+.form-control, .form-select { padding: 0.65rem 0.85rem; }
+.btn { font-weight: 500; }
+.card { border-color: var(--bs-border-color); }
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+    background-color: #292929;
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
+}
+
+/*Dodam focus outline barvo, ki se pokaže kadar s tab iščem naokoli. Quote API spremeni font začetnega API quote-a */
+[data-bs-theme="dark"] :focus-visible { outline-color: var(--bs-primary); }
+.quote-api {
+    font-style: italic;
+    font-family: verimont;
+}
+
+/* Bootstrap gumbi. Ker imam BS že določena class imena, če hočem da izgledajo določeno jih moram spremeniti v css. zato sem dodal svoja poimenovanja zgoraj in jih tukaj uporabim.
+Dve črtici sta zato zelo pomembni, ker povesta, da ima ta funkcija svoje poimenovanje. */
+.btn-primary {
+    --bs-btn-bg: var(--gumb);
+    --bs-btn-border-color: var(--gumb);
+    --bs-btn-color: var(--gumb-tekst);
+    --bs-btn-hover-bg: var(--gumb-hover);
+    --bs-btn-hover-border-color: var(--gumb-hover);
+    --bs-btn-hover-color: var(--gumb-tekst);
+    --bs-btn-active-bg: var(--gumb-aktiven);
+    --bs-btn-active-border-color: var(--gumb-aktiven);
+    --bs-btn-active-color: var(--gumb-tekst);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--obroba-tekst);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--gumb);
+    --bs-btn-hover-border-color: var(--gumb);
+    --bs-btn-hover-color: var(--gumb-tekst);
+    --bs-btn-active-bg: var(--obroba-aktivna);
+    --bs-btn-active-border-color: var(--obroba-aktivna);
+    --bs-btn-active-color: var(--gumb-tekst);
+}
+
+[data-bs-theme="light"] .btn-outline-secondary {
+    --bs-btn-color: #495057;
+    --bs-btn-border-color: #495057;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: var(--bs-body-color);
+    --bs-btn-hover-bg: var(--bs-body-color);
+    --bs-btn-hover-color: var(--bs-secondary-bg);
+    --bs-btn-hover-border-color: var(--bs-body-color);
+}
+
+/* V navigacijskem baru dodam gradient, important uporabim ker že ima navbar bootstrap razred bg-body. dodam tudi padding.*/
+.navbar {
+    background: var(--app-gradient) !important;
+    padding-block: 1rem;
+}
+
+
+/* object fit - ohrani dimenzije slike, mix-blend-mode - da se slika zlije z ozadjem. Bela postane nevidna basically */
+.navbar .btn { font-size: 0.9rem; }
+.navbar .nav-link { font-weight: 500; }
+.navbar-logo, .auth-logo {
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+/* Velikost logotipa v navigacijski vrstici */
+.navbar-logo {
+    width: 56px;
+    height: 56px;
+}
+
+/*Velikost na začetni strani */
+.auth-logo {
+    width: 100px;
+    height: 100px;
+}
+
+
+/* Logotip v dark mode, invertam črno barvo v belo z vrednostjo 1 in nato blendam spet ozadje. */
+[data-bs-theme="dark"] .navbar-logo,
+[data-bs-theme="dark"] .auth-logo {
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+/* Stranski hamburger meni ko se odpre, kako se odpre ipd.
+To spodaj je glavni okvir menija, torej koliko se odpre, kakšen je border ipd. */
+#glavnaNavigacija {
+    --bs-offcanvas-width: 300px;
+    max-width: 85vw;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px 0 0 12px;
+    overflow: hidden;
+    background-color: var(--bs-body-bg);
+    box-shadow: none;
+}
+
+/* Dodam tisti gradient glede na temo in pa pod gradietn dodam tisto sivo črto */
+#glavnaNavigacija .offcanvas-header {
+    background: var(--app-gradient);
+    border-bottom: 1px solid var(--bs-border-color);
+    padding: 18px 20px;
+}
+
+#glavnaNavigacija .offcanvas-title {
+    font-weight: 600;
     letter-spacing: -0.5px;
 }
 
-.navbar .btn {
+/* Vsaka možnost v meniju ima prosojno ozadje, obrobo, notranje odmike, border radius ipd. */
+.offcanvas .list-group-item {
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 14px 12px;
+    border-radius: var(--rob);
+    color: var(--bs-body-color);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.offcanvas .list-group-item-action:hover {
+    background-color: var(--bs-tertiary-bg);
+    border-color: var(--bs-border-color);
+}
+
+.offcanvas .list-group-item i {
+    font-size: 1.2rem;
+    color: var(--bs-primary);
+}
+
+/* Izberem vse ikone v hamburger meniju in jim dam primarno barvo trenutne teme */
+.offcanvas .text-danger i, .offcanvas .text-success i { color: inherit; }
+.offcanvas-backdrop.show { opacity: 0.35; }
+
+
+
+
+
+
+
+
+
+
+/* Glavna stran - širina 1440px da se ne bi raztegnila na UW monitorjih*/
+.dashboard {
+    max-width: 1440px;
+    padding-inline: clamp(16px, 3vw, 40px); /* clammp(najmanjša, želena, največja) - dobim responsive design brez nekih media */
+}
+
+.naslov-pregled-aktivnosti {
+    font-size: 1.8rem; /* Naslov pregled aktivnosti size*/
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin-bottom: 0;
+}
+
+.kartice-podatki {
+    border: 1px solid var(--bs-border-color);
+    background-color: #ffffff;
+}
+
+.kartice-podatki .kartice-vsebina { padding: 1.5rem; }
+.kartica-label {
     font-size: 0.9rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.75rem;
 }
 
-.navbar .nav-link {
-    font-weight: 500;
+.kartica-php-vrednost {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 0;
 }
 
-
-/* Glavna vsebina */
-main {
-    padding-bottom: 3rem;
+[data-bs-theme="dark"] .kartica-php-vrednost { color: var(--bs-primary); }
+.kartica-zadnji-trening {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.25rem;
 }
 
-/* Kartice vaj */
+.kartica-icon {
+    font-size: 1.6rem;
+    color: var(--bs-primary);
+}
+
+/* Vaje in graf napredka - dropdown meniji */
 .accordion-item {
     border: 1px solid var(--bs-border-color);
-    border-radius: 6px !important;
     overflow: hidden;
     margin-bottom: 12px;
     background-color: var(--bs-body-bg);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
 }
 
-/* Accordion gumbi */
 .accordion-button {
     background-color: var(--bs-body-bg);
     color: var(--bs-body-color);
@@ -54,224 +278,29 @@ main {
     box-shadow: none;
 }
 
-/* Obrazci */
-.form-control,
-.form-select {
-    border-radius: 8px;
-    padding: 0.65rem 0.85rem;
-}
-
-/* Gumbi */
-.btn {
-    border-radius: 8px;
-    font-weight: 500;
-}
-
-/* Grafi */
-.card {
-    border-radius: 12px;
-    border-color: var(--bs-border-color);
-}
-
-
-/* Temna tema */
-[data-bs-theme="dark"] {
-    --app-gradient: linear-gradient(110deg, #30282d, #49313b, #603b49);
-
-    --bs-body-bg: #303030;
-    --bs-tertiary-bg: #303030;
-    --bs-secondary-bg: #262626;
-
-    --bs-body-color: #d1d0c5;
-    --bs-secondary-color: #b5b5b2;
-    --bs-secondary-color-rgb: 181, 181, 178;
-
-    --bs-border-color: #454545;
-    --bs-primary: #e88796;
-}
-
-/* Svetla tema */
-[data-bs-theme="light"] {
-    --app-gradient: linear-gradient(110deg, #d5e9fa, #b5d8f3, #91bee5);
-
-    --bs-body-bg: #f8f8f8;
-    --bs-tertiary-bg: #f2f2f2;
-    --bs-secondary-bg: #e9e9e9;
-
-    --bs-primary: #78a9d4;
-    --bs-primary-rgb: 120, 169, 212;
-}
-
-/* Kartice in accordion */
 [data-bs-theme="dark"] .card,
 [data-bs-theme="dark"] .accordion-item,
 [data-bs-theme="dark"] .accordion-button,
 [data-bs-theme="dark"] .accordion-body {
-    background-color: #262626;
-    color: #d1d0c5;
-    border-color: #454545;
+    background-color: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
 }
 
-/* Odprti accordion */
 [data-bs-theme="dark"] .accordion-button:not(.collapsed) {
     background-color: #292929;
-    color: #e88796;
-    box-shadow: none;
+    color: var(--bs-primary);
 }
 
-/* Vnosna polja */
-[data-bs-theme="dark"] .form-control,
-[data-bs-theme="dark"] .form-select {
-    background-color: #292929;
-    color: #d1d0c5;
-    border-color: #454545;
-}
-
-/* Glavni gumbi */
-[data-bs-theme="dark"] .btn-primary {
-    --bs-btn-bg: #e88796;
-    --bs-btn-border-color: #e88796;
-    --bs-btn-color: #262626;
-
-    --bs-btn-hover-bg: #dc7888;
-    --bs-btn-hover-border-color: #dc7888;
-    --bs-btn-hover-color: #262626;
-
-    --bs-btn-active-bg: #d57080;
-    --bs-btn-active-border-color: #d57080;
-    --bs-btn-active-color: #262626;
-}
-
-/* Fokus pri uporabi tipkovnice */
-[data-bs-theme="dark"] :focus-visible {
-    outline-color: #e88796;
-}
-
-
-.quote-api {
-    font-style: italic;
-    font-family: verimont;
-}
-
-
-
-/* Kontrast gumbov v temni temi */
-[data-bs-theme="dark"] .btn-outline-primary {
-    --bs-btn-color: #e88796;
-    --bs-btn-border-color: #e88796;
-
-    --bs-btn-hover-bg: #e88796;
-    --bs-btn-hover-border-color: #e88796;
-    --bs-btn-hover-color: #262626;
-
-    --bs-btn-active-bg: #dc7888;
-    --bs-btn-active-border-color: #dc7888;
-    --bs-btn-active-color: #262626;
-}
-
-/* Svetli način */
-[data-bs-theme="light"] .btn-outline-secondary {
-    --bs-btn-color: #495057;
-    --bs-btn-border-color: #495057;
-}
-
-/* Temni način */
-[data-bs-theme="dark"] .btn-outline-secondary {
-    --bs-btn-color: #d1d0c5;
-    --bs-btn-border-color: #d1d0c5;
-    --bs-btn-hover-bg: #d1d0c5;
-    --bs-btn-hover-color: #262626;
-    --bs-btn-hover-border-color: #d1d0c5;
-}
-
-.offcanvas {
-    --bs-offcanvas-width: 300px;
-    max-width: 85vw;
-}
-
-/* Svetli način */
-[data-bs-theme="light"] {
-    --bs-body-bg: #f8f8f8;
-    --bs-tertiary-bg: #f2f2f2;
-    --bs-secondary-bg: #e9e9e9;
-
-    --bs-primary: #78a9d4;
-    --bs-primary-rgb: 120, 169, 212;
-}
-
-/* Zaobljenost elementov */
-.btn,
-.form-control,
-.form-select,
-.card,
-.accordion-item,
-.accordion-button,
-.alert,
-.modal-content {
-    border-radius: 6px !important;
-}
-
-
-/* Naslov dashboarda */
-.dashboard-title {
-    font-size: 1.8rem;
-    font-weight: 600;
-    letter-spacing: -1px;
-    margin-bottom: 0;
-}
-
-/* Statistične kartice */
-.stat-card {
-    border-radius: 6px !important;
-    border: 1px solid var(--bs-border-color);
-    background-color: #ffffff;
-}
-
-.stat-exercise {
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    margin-bottom: 0.25rem;
-}
-
-.stat-card .card-body {
-    padding: 1.5rem;
-}
-
-/* Oznaka statistike */
-.stat-label {
-    font-size: 0.9rem;
-    color: var(--bs-secondary-color);
-    margin-bottom: 0.75rem;
-}
-
-/* Številčna vrednost */
-.stat-value {
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 600;
-    letter-spacing: -2px;
+[data-bs-theme="dark"] .accordion-button::after {
+    background-image: none;
+    font-family: "bootstrap-icons";
+    content: "\F282"; /* Bootstrap ikona za puščico navzdol */
+    color: var(--bs-primary);
+    font-size: 1.2rem;
     line-height: 1;
-    margin-bottom: 0;
 }
 
-/* Statistika v temni temi */
-[data-bs-theme="dark"] .stat-card {
-    background-color: #262626;
-}
-
-[data-bs-theme="dark"] .stat-value {
-    color: #e88796;
-}
-
-.dashboard {
-    max-width: 1440px;
-    padding-left: clamp(16px, 3vw, 40px);
-    padding-right: clamp(16px, 3vw, 40px);
-}
-
-
-
-/* Mreža vaj */
 #dinamicneVaje {
     display: grid;
     grid-template-columns: 1fr;
@@ -279,16 +308,14 @@ main {
     align-items: start;
 }
 
-/* Kartice posameznih vaj */
-#dinamicneVaje > .accordion-item {
+#dinamicneVaje > .accordion-item { /* > izbere samo tiste elemente, ki so direktno pod dinamične vaje (children) */
     margin-bottom: 0;
     min-width: 0;
     border: 1px solid var(--bs-border-color);
-    border-radius: 6px !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Glava kartice */
+#dinamicneVaje .accordion-button { padding: 1.5rem; }
 .vaja-glava {
     display: flex;
     flex-direction: column;
@@ -306,45 +333,6 @@ main {
     color: var(--bs-secondary-color);
 }
 
-#dinamicneVaje .accordion-button {
-    padding: 1.5rem;
-}
-
-/* Temna tema */
-[data-bs-theme="dark"] #dinamicneVaje > .accordion-item {
-    background-color: #262626;
-}
-
-/* Postavitev za večje zaslone */
-@media (min-width: 992px) {
-
-    #dinamicneVaje {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* Odprta vaja zavzame obe koloni */
-    #dinamicneVaje > .accordion-item:has(> .accordion-collapse.show),
-    #dinamicneVaje > .accordion-item:has(> .accordion-collapse.collapsing) {
-        grid-column: 1 / -1;
-    }
-}
-
-.stat-icon {
-    font-size: 1.6rem;
-    color: var(--bs-primary);
-}
-
-[data-bs-theme="dark"] .accordion-button::after {
-    background-image: none;
-    font-family: "bootstrap-icons";
-    content: "\F282";
-    color: var(--bs-primary);
-    font-size: 1.2rem;
-    line-height: 1;
-}
-
-
-/* Ikone posameznih vaj */
 .vaja-ikona {
     display: flex;
     align-items: center;
@@ -352,41 +340,28 @@ main {
     width: 44px;
     height: 44px;
     margin-right: 16px;
-    border-radius: 6px;
+    border-radius: var(--rob);
     background-color: var(--bs-tertiary-bg);
     color: var(--bs-primary);
     font-size: 1.4rem;
     flex-shrink: 0;
 }
 
-
-/* Navigacijske vrstice stranskega menija */
-.offcanvas .list-group-item {
-    background-color: transparent;
-    border: none;
-    padding: 14px 10px;
-    border-radius: 6px;
-}
-
-.offcanvas .list-group-item-action:hover {
-    background-color: var(--bs-secondary-bg);
-}
-
-.offcanvas .list-group-item i {
-    font-size: 1.15rem;
-}
-
-
 .vaja-statistika {
     background-color: var(--bs-tertiary-bg) !important;
     border: solid 1px var(--bs-border-color);
 }
 
+.vaja-statistika .kartice-vsebina {
+    display: flex;
+    flex-direction: column;
+}
+
 .vaja-statistika h4 {
     color: var(--bs-primary);
     font-weight: 600;
+    margin-top: auto;
 }
-
 
 .graf-container {
     position: relative;
@@ -394,54 +369,43 @@ main {
     height: 400px;
 }
 
-/* Manjši zasloni */
-@media (max-width: 767px) {
-    .graf-container {
-        height: 300px;
+.trening-oznaka { display: none; }
+
+/* Za računalnik, kadar je zaslon večji od 992px, se vaje prikažejo na tak način kot je zapisan spodaj */
+@media (min-width: 992px) {
+    #dinamicneVaje { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* Ustvari dva stolpca namesto da je vsaka vaja ena pod drugo */
+    /* Med odpiranjem in zapiranjem vaja ohrani polno širino. */
+    #dinamicneVaje > .accordion-item:has(> .accordion-collapse:is(.show, .collapsing)) { /* Naredi se animacija pri odpiranju in potem se razširi čez oba stolpca da zapolne stran */
+        grid-column: 1 / -1;
     }
 }
 
-.navbar-logo {
-    width: 56px;
-    height: 56px;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-}
-
-[data-bs-theme="dark"] .navbar-logo {
-    filter: invert(1);
-    mix-blend-mode: screen;
-}
 
 
 
 
 
-/* ==============================
-   PRIJAVA IN REGISTRACIJA
-   ============================== */
 
+
+/* Prijava in registracija. Postavitev da izgleda lepo. */
 .auth-page {
-    min-height: 100dvh;
+    min-height: 100dvh; /* dynamic viewport height - celoten area na zaslonu */
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 32px;
-
-    --auth-accent: #9ac7ed;
-    --auth-panel: #ffffff;
+    --auth-panel: #ffffff; /* Barve so definirante v .auth-page za kasnejšo uporabo*/
     --auth-input: #f3f4f6;
     --auth-button-text: #20364c;
 }
 
 [data-bs-theme="dark"] .auth-page {
-    --auth-accent: #e88796;
-    --auth-panel: #262626;
+    --auth-panel: #262626; /* definicija za barve v dark mode */
     --auth-input: #303030;
     --auth-button-text: #202020;
 }
 
-/* Glavni okvir */
+/* Glavno prijavno okno na desni */
 .auth-container {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -450,41 +414,25 @@ main {
     min-height: 650px;
     padding: 6px;
     background-color: var(--auth-panel);
-    border-radius: 6px;
+    border-radius: var(--rob);
     border: 1px solid var(--bs-border-color);
     overflow: hidden;
 }
 
-/* Levi del */
+/* Levi del z gradient, logotipom in citatom */
 .auth-visual {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 45px;
-    border-radius: 6px;
+    border-radius: var(--rob);
     color: #20364c;
     background: var(--app-gradient);
 }
 
-/* Gradient v temnem načinu */
-[data-bs-theme="dark"] .auth-visual {
-    color: white;
-}
 
-/* Logotip */
-.auth-logo {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-}
-
-[data-bs-theme="dark"] .auth-logo {
-    filter: invert(1);
-    mix-blend-mode: screen;
-}
-
-/* Besedilo na levem delu */
+/* Desni del velikosti pisave in weight ipd. */
+[data-bs-theme="dark"] .auth-visual { color: white; }
 .auth-visual h2 {
     font-size: clamp(2rem, 3.5vw, 3rem);
     font-weight: 600;
@@ -499,11 +447,7 @@ main {
     margin-bottom: 10px;
 }
 
-.auth-author {
-    font-size: 0.9rem;
-}
-
-/* Desni del */
+.auth-author { font-size: 0.9rem; }
 .auth-content {
     display: flex;
     flex-direction: column;
@@ -518,11 +462,10 @@ main {
     margin-bottom: 30px;
 }
 
-/* Preklop med prijavo in registracijo */
 .auth-tabs {
     display: flex;
     background-color: var(--auth-input);
-    border-radius: 6px;
+    border-radius: var(--rob);
     padding: 4px;
     margin-bottom: 32px;
 }
@@ -533,7 +476,7 @@ main {
     text-decoration: none;
     color: var(--bs-secondary-color);
     padding: 10px;
-    border-radius: 6px;
+    border-radius: var(--rob);
     font-size: 0.95rem;
     font-weight: 500;
     transition: background-color 0.2s;
@@ -545,12 +488,12 @@ main {
     border: 1px solid transparent;
 }
 
-/* Vnosna polja */
 .auth-content .form-label {
     font-size: 0.9rem;
     font-weight: 500;
 }
 
+/* vnosna polja kamor vpišem podatke in se potem pridobijo iz njih */
 .auth-content .form-control {
     background-color: var(--auth-input);
     border: 1px solid var(--bs-border-color);
@@ -560,15 +503,14 @@ main {
 }
 
 .auth-content .form-control:focus {
-    border-color: var(--auth-accent);
-    box-shadow: 0 0 0 3px
-        color-mix(in srgb, var(--auth-accent) 20%, transparent);
+    border-color: var(--gumb);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gumb) 20%, transparent);
+    /* Barvo zmeša s prosojnostjo, da dobim nežno modro obrobo */
 }
 
-/* Glavni gumb */
-.auth-content .auth-submit {
-    background-color: var(--auth-accent);
-    border: 1px solid var(--auth-accent);
+.auth-content .auth-submit, .auth-content .auth-submit:hover {
+    background-color: var(--gumb);
+    border: 1px solid var(--gumb);
     color: var(--auth-button-text);
     padding: 13px;
     font-weight: 600;
@@ -576,14 +518,7 @@ main {
     margin-top: 10px;
 }
 
-.auth-content .auth-submit:hover {
-    background-color: var(--auth-accent);
-    border-color: var(--auth-accent);
-    color: var(--auth-button-text);
-    filter: brightness(0.94);
-}
-
-/* Ločilna črta */
+.auth-content .auth-submit:hover { filter: brightness(0.94); }
 .auth-divider {
     display: flex;
     align-items: center;
@@ -593,15 +528,14 @@ main {
     font-size: 0.85rem;
 }
 
-.auth-divider::before,
-.auth-divider::after {
+/* Dve črti na levi in desni strani besedila "ali" */
+.auth-divider::before, .auth-divider::after {
     content: "";
     flex: 1;
     height: 1px;
     background-color: var(--bs-border-color);
 }
 
-/* Google prijava */
 .auth-google {
     display: flex;
     align-items: center;
@@ -611,29 +545,36 @@ main {
     padding: 13px;
 }
 
-/* Mobilni prikaz */
-@media (max-width: 767px) {
+[data-bs-theme="light"] .form-control:focus,
+[data-bs-theme="light"] .form-select:focus {
+    border-color: #78a9d4;
+    box-shadow: 0 0 0 3px rgba(120, 169, 212, 0.25);
+}
 
-    .auth-page {
+
+
+
+
+
+/* Telefonska odzivnost*/
+@media (max-width: 767px) {
+    .graf-container { height: 300px; } /* prilagodi graf v višino*/
+    .auth-page { /* Prijavno okno na sredini zaslona */
         padding: 0;
         align-items: flex-start;
         background-color: var(--auth-panel);
     }
 
-    .auth-container {
-    display: block;
-    min-height: 100dvh;
-    padding: 6px;
-    border-radius: 6px;
-    border: 1px solid var(--bs-border-color);
-}
+    .auth-container { /* namesto display: grid tukaj uporabim display: block, da se levi in desni del prikažeta eden pod drugim. */
+        display: block;
+        min-height: 100dvh;
+    }
 
     .auth-visual {
         height: 180px;
         padding: 20px;
         align-items: center;
         justify-content: center;
-        border-radius: 6px;
     }
 
     .auth-logo {
@@ -641,65 +582,106 @@ main {
         height: 130px;
     }
 
-    .auth-visual-text {
-        display: none;
-    }
-
+    .auth-visual-text { display: none; }
     .auth-content {
         padding: 32px 28px;
         max-width: 500px;
         margin: auto;
     }
 
-    .auth-title {
-        display: none;
+    .auth-title { display: none; }
+    .auth-tabs { margin-bottom: 26px; }
+    /* Vsaka vrstica zgodovine postane kartica. */
+    .zgodovina-okvir {
+        border: none !important;
+        overflow: visible;
     }
 
-    .auth-tabs {
-        margin-bottom: 26px;
+    .zgodovina-tabela thead { display: none; }
+    .zgodovina-tabela, .zgodovina-tabela tbody {
+        display: block;
+        width: 100%;
     }
-}
 
-.navbar {
-    background: var(--app-gradient) !important;
-}
+    .zgodovina-tabela tbody tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)); /* dam vrstice tabele v tri stolplce, zato da je bolj pregledno */
+        align-items: center;
+        padding: 16px;
+        margin-bottom: 12px;
+        background-color: var(--bs-tertiary-bg);
+        border: 1px solid var(--bs-border-color);
+        border-radius: var(--rob);
+        gap: 12px 8px;
+    }
 
+    .zgodovina-tabela tbody tr td {
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        min-width: 0;
+    }
 
-/* Glavni gumbi v svetli temi */
-[data-bs-theme="light"] .btn-primary {
-    --app-gradient: linear-gradient(110deg, #e1edf7, #cddff0);
-    --bs-btn-bg: #9ac7ed;
-    --bs-btn-border-color: #9ac7ed;
-    --bs-btn-color: #20364c;
+    .trening-datum {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding-right: 88px !important;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--bs-secondary-color) !important;
+    }
 
-    --bs-btn-hover-bg: #86b9e3;
-    --bs-btn-hover-border-color: #86b9e3;
-    --bs-btn-hover-color: #20364c;
+    .trening-vrednost {
+        grid-row: 2;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--bs-primary) !important;
+        overflow-wrap: anywhere;
+    }
 
-    --bs-btn-active-bg: #78a9d4;
-    --bs-btn-active-border-color: #78a9d4;
-    --bs-btn-active-color: #20364c;
-}
+    .trening-teza {
+        grid-column: 1 / -1;
+        font-size: 1.6rem;
+    }
 
+    .trening-oznaka {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.8rem;
+        font-weight: 400;
+        color: var(--bs-secondary-color);
+    }
 
-/* Outline gumbi v svetli temi */
-[data-bs-theme="light"] .btn-outline-primary {
-    --bs-btn-color: #396b94;
-    --bs-btn-border-color: #78a9d4;
+    .trening-opis {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+    }
 
-    --bs-btn-hover-bg: #9ac7ed;
-    --bs-btn-hover-border-color: #9ac7ed;
-    --bs-btn-hover-color: #20364c;
+    .trening-opis:empty { display: none; }
+    /* Gumba sta ob datumu, obrazec za urejanje pod opisom. */
+    .trening-dejanja { display: contents; }
+    .trening-dejanja > button, .trening-dejanja > form {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: end;
+    }
 
-    --bs-btn-active-bg: #78a9d4;
-    --bs-btn-active-border-color: #78a9d4;
-    --bs-btn-active-color: #20364c;
-}
+    .trening-dejanja > button { margin-right: 44px; }
+    .trening-dejanja > form { margin: 0; }
+    .trening-dejanja > button, .trening-dejanja > form button {
+        width: 36px;
+        height: 36px;
+    }
 
+    .trening-dejanja > div {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        min-width: 0;
+    }
 
-
-[data-bs-theme="light"] .form-control:focus,
-[data-bs-theme="light"] .form-select:focus {
-    border-color: #78a9d4;
-    box-shadow: 0 0 0 3px rgba(120, 169, 212, 0.25);
+    .trening-dejanja .form-control { font-size: 16px; }
+    .trening-dejanja .btn-success { width: 100%; }
 }
