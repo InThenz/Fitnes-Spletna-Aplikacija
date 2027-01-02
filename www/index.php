@@ -96,9 +96,10 @@ $steviloTreningov = (int)$stmt->fetchColumn();
 
 // Zadnji zabeleženi trening
 $stmt = $pdo->prepare("
-    SELECT v.ime_vaje, z.datum
+    SELECT v.ime_vaje, v.misicna_skupina, v.tip_vaje, z.datum
     FROM zapis_vaje z
     JOIN vaja v ON z.id_vaja = v.id_vaja
+               AND z.id_uporabnik = v.id_uporabnik
     WHERE z.id_uporabnik = ?
     ORDER BY z.datum DESC, z.id_zapis DESC
     LIMIT 1
@@ -209,7 +210,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <!-- Število treningov -->
             <div class="col-6 col-md-4">
-                <div class="card stat-card h-100">
+                <div class="card kartice-podatki h-100">
                     <div class="card-body">
 
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -223,9 +224,9 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 </div>
             </div>
 
-                    <!-- Zadnji trening -->
+            <!-- Zadnji trening -->
             <div class="col-12 col-md-4">
-                <div class="card stat-card h-100">
+                <div class="card kartice-podatki h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <span class="kartica-label">Zadnji trening</span>
@@ -233,10 +234,13 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                         </div>
                         <?php if ($zadnjiTrening): ?>
                             <p class="kartica-zadnji-trening">
-                                <?= htmlspecialchars($zadnjiTrening["ime_vaje"]) ?>
+                                <?= $zadnjiTrening["tip_vaje"] === "kardio"
+                                    ? "Kardio"
+                                    : htmlspecialchars($zadnjiTrening["misicna_skupina"]) ?>
                             </p>
 
                             <small class="text-body-secondary">
+                                <?= htmlspecialchars($zadnjiTrening["ime_vaje"]) ?> ·
                                 <?= date("d. m. Y", strtotime($zadnjiTrening["datum"])) ?>
                             </small>
                         <?php else: ?>

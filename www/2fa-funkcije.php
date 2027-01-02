@@ -29,7 +29,7 @@ function poslji2FAKodo($pdo, $id, $email, $namen) {
         $email,
         "Fitnes zapisnik - varnostna koda",
         "Tvoja varnostna koda je: " . $koda .
-        "\n\nKoda je veljavna 5 minut."
+        "\n\nKoda je veljavna 3 minute."
     );
 
     if (!$uspeh) {
@@ -41,7 +41,7 @@ function poslji2FAKodo($pdo, $id, $email, $namen) {
         "id" => (int) $id,
         "namen" => $namen,
         "hash" => password_hash($koda, PASSWORD_DEFAULT),
-        "veljavnost" => time() + 60,
+        "veljavnost" => time() + 180,
         "poskusi" => 5
     ];
 

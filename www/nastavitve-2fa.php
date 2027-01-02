@@ -21,6 +21,9 @@ $stmt = $pdo->prepare(
 $stmt->execute([$id]);
 $uporabnik = $stmt->fetch(PDO::FETCH_ASSOC);
 
+$stmt->execute([$id]);
+$uporabnik = $stmt->fetch(PDO::FETCH_ASSOC);
+
 if (!$uporabnik) {
     exit("Uporabnik ne obstaja.");
 }
@@ -84,8 +87,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             $stmt = $pdo->prepare(
                 "UPDATE uporabnik
-                 SET email_2fa = ?
-                 WHERE id_uporabnik = ?"
+                SET email_2fa = ?, email_2fa_zadnja_koda = 0
+                WHERE id_uporabnik = ?"
             );
 
             $stmt->execute([$novaVrednost, $id]);
@@ -127,6 +130,7 @@ $kodaPoslana =
     <title>Nastavitve 2FA</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="assets/js/tema.js"></script>
@@ -231,5 +235,6 @@ $kodaPoslana =
 
 </main>
 
+<script src="assets/js/geslo.js"></script>
 </body>
 </html>
