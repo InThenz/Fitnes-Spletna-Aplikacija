@@ -7,24 +7,28 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit("Neveljavna zahteva.");
 }
 
+
+
 // Pridobimo podatke iz obrazca
-$email = $_POST["email"] ?? "";
+$prijava = $_POST["prijava"] ?? "";
 $geslo = $_POST["geslo"] ?? "";
 
-if (!is_string($email) || !is_string($geslo)) {
+if (!is_string($prijava) || !is_string($geslo)) {
     exit("Neveljavni podatki.");
 }
 
-$email = trim($email);
+$prijava = trim($prijava);
 
-// Poiščemo uporabnika v podatkovni bazi
+// Poiščemo uporabnika po e-pošti ali uporabniškem imenu
 $sql = "SELECT id_uporabnik, uporabnisko_ime, geslo_hash,
                email, email_2fa
         FROM uporabnik
-        WHERE email = ?";
+        WHERE email = ? OR uporabnisko_ime = ?
+        ORDER BY (email = ?) DESC
+        LIMIT 1";
 
 $stmt = $pdo->prepare($sql);
-$stmt->execute([$email]);
+$stmt->execute([$prijava, $prijava, $prijava]);
 
 $uporabnik = $stmt->fetch(PDO::FETCH_ASSOC);
 

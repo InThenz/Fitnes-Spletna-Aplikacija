@@ -41,7 +41,7 @@ function poslji2FAKodo($pdo, $id, $email, $namen) {
         "id" => (int) $id,
         "namen" => $namen,
         "hash" => password_hash($koda, PASSWORD_DEFAULT),
-        "veljavnost" => time() + 300,
+        "veljavnost" => time() + 60,
         "poskusi" => 5
     ];
 

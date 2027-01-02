@@ -960,7 +960,6 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                                         </p>
 
                                                 </div> <!-- Konec kartice z grafom -->
-
                                             <?php endif; ?>
                             </div> <!-- Konec accordion-body -->
                         </div> <!-- Konec accordion-collapse -->

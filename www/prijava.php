@@ -103,7 +103,7 @@
 
                 <div class="alert alert-danger" role="alert">
                     Varnostne kode ni bilo mogoče poslati.
-                    Poskusi ponovno čez minuto.
+                    Poskusi ponovno čez 3 minute.
                 </div>
 
             <?php endif; ?>
@@ -112,16 +112,16 @@
 
                 <div class="mb-3">
 
-                    <label for="email" class="form-label">
-                        E-pošta
+                    <label for="prijava" class="form-label">
+                        Uporabniško ime, e-pošta ali geslo.
                     </label>
 
-                    <input type="email"
-                           id="email"
-                           name="email"
-                           class="form-control"
-                           autocomplete="email"
-                           required>
+                    <input type="text"
+                        id="prijava"
+                        name="prijava"
+                        class="form-control"
+                        autocomplete="username"
+                        required>
 
                 </div>
 
@@ -153,9 +153,7 @@
                class="btn btn-outline-secondary auth-google">
 
                 <i class="bi bi-google" aria-hidden="true"></i>
-
                 Nadaljuj z Googlom
-
             </a>
 
         </div>
