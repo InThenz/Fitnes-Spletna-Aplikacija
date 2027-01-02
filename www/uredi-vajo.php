@@ -50,11 +50,37 @@ if ($ime === "" || $skupina === "") {
 }
 
 // Posodobimo samo vajo prijavljenega uporabnika
+// Pridobimo izbrano mapo
+$id_uporabnik = (int)$_SESSION["id_uporabnik"];
+$id_mapa = filter_input(INPUT_POST, "id_mapa", FILTER_VALIDATE_INT);
+
+if ($id_mapa === false || $id_mapa === null || $id_mapa < 0) {
+    exit("Neveljavna mapa.");
+}
+
+// Preverimo lastništvo mape
+if ($id_mapa > 0) {
+    $stmt = $pdo->prepare(
+        "SELECT id_mapa FROM mapa
+         WHERE id_mapa = ? AND id_uporabnik = ?"
+    );
+
+    $stmt->execute([$id_mapa, $id_uporabnik]);
+
+    if (!$stmt->fetchColumn()) {
+        exit("Nimaš dostopa do te mape.");
+    }
+} else {
+    $id_mapa = null;
+}
+
+// Posodobimo samo vajo prijavljenega uporabnika
 $stmt = $pdo->prepare("
     UPDATE vaja
     SET ime_vaje = ?,
         misicna_skupina = ?,
-        opis_vaje = ?
+        opis_vaje = ?,
+        id_mapa = ?
     WHERE id_vaja = ?
       AND id_uporabnik = ?
 ");
@@ -63,8 +89,9 @@ $stmt->execute([
     $ime,
     $skupina,
     $opis,
+    $id_mapa,
     $id_vaja,
-    (int)$_SESSION["id_uporabnik"]
+    $id_uporabnik
 ]);
 
 $_SESSION["uspesno_vaja_urejena"] = true;

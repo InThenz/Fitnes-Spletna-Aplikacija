@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const collapse = dogodek.target;
 
-        if (!collapse.classList.contains("accordion-collapse")) {
+        if (!collapse.id.startsWith("vaja")) {            
             return;
         }
 
@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Če je vaja že odprta ob nalaganju strani
-    seznam.querySelectorAll(".accordion-collapse.show").forEach(
+    seznam.querySelectorAll('.accordion-collapse.show[id^="vaja"]').forEach(
         collapse => naloziGraf(collapse)
     );
 

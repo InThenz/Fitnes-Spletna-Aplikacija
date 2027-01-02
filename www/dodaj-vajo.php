@@ -50,15 +50,41 @@ if (!in_array($tip_vaje, ["moc", "kardio"], true)) {
 
 $id_uporabnik = (int)$_SESSION["id_uporabnik"];
 
+// Pridobimo izbrano mapo
+$id_mapa = filter_input(INPUT_POST, "id_mapa", FILTER_VALIDATE_INT);
+
+if ($id_mapa === false || $id_mapa < 0) {
+    exit("Neveljavna mapa.");
+}
+
+// Preverimo lastništvo mape
+if ($id_mapa > 0) {
+    $stmt = $pdo->prepare(
+        "SELECT id_mapa FROM mapa
+         WHERE id_mapa = ? AND id_uporabnik = ?"
+    );
+
+    $stmt->execute([$id_mapa, $id_uporabnik]);
+
+    if (!$stmt->fetchColumn()) {
+        exit("Nimaš dostopa do te mape.");
+    }
+} else {
+    $id_mapa = null;
+}
+
+
+
+
 $sql = "INSERT INTO vaja
-        (ime_vaje, misicna_skupina, opis_vaje, id_uporabnik, tip_vaje)
-        VALUES (?, ?, ?, ?, ?)";
+        (ime_vaje, misicna_skupina, opis_vaje, id_uporabnik, tip_vaje, id_mapa)
+        VALUES (?, ?, ?, ?, ?, ?)";
 
 $stmt = $pdo->prepare($sql);
-$stmt->execute([$ime, $skupina, $opis, $id_uporabnik, $tip_vaje]);
+$stmt->execute([$ime, $skupina, $opis, $id_uporabnik, $tip_vaje, $id_mapa]);
 
 // Vrnitev na glavno stran, da nisem na blank page.
 $_SESSION["uspesno_dodano"] = true;
 
-header("Location: index.php");
+header("Location: index.php?id_vaja=" . $pdo->lastInsertId());
 exit;
