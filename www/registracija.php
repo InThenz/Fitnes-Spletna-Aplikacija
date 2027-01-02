@@ -17,7 +17,7 @@ if (empty($_SESSION["csrf_token"])) { //ustvarjanje varnostnega žetona oziroma 
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="assets/img/logo512.png">
     <meta name="theme-color" content="#303030">
-    
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
     <link rel="stylesheet"
@@ -58,7 +58,7 @@ if (empty($_SESSION["csrf_token"])) { //ustvarjanje varnostnega žetona oziroma 
                     Registracija
                 </a>
             </nav>
-            <?php if (isset($_GET["uspeh"])): ?> // Preko get metode dobim spooročilo če je prijava uspela
+            <?php if (isset($_GET["uspeh"])): ?> <!-- // Preko get metode dobim spooročilo če je prijava uspela -->
                 <div class="alert alert-success" role="status">
                     Registracija je bila uspešna!
                     <div class="mt-3">
@@ -70,7 +70,7 @@ if (empty($_SESSION["csrf_token"])) { //ustvarjanje varnostnega žetona oziroma 
                 </div>
             <?php endif; ?>
 
-            <?php if (($_GET["napaka"] ?? "") === "obstaja"): ?> //Če parameter obstaja in ni null, potem se izpiše sporočilo, čene uporabi prazen niz.
+            <?php if (($_GET["napaka"] ?? "") === "obstaja"): ?> <!-- //Če parameter obstaja in ni null, potem se izpiše sporočilo, čene uporabi prazen niz. -->
                 <div class="alert alert-danger" role="alert">
                     Uporabniško ime ali e-pošta je že zasedena.
                 </div>
@@ -152,5 +152,6 @@ if (empty($_SESSION["csrf_token"])) { //ustvarjanje varnostnega žetona oziroma 
             </a>
         </div>
     </main>
+    <script src="assets/js/geslo.js"></script>
 </body>
 </html>

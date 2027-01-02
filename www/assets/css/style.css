@@ -165,6 +165,29 @@ To spodaj je glavni okvir menija, torej koliko se odpre, kakšen je border ipd. 
     box-shadow: none;
 }
 
+/* Profilna slika uporabnika */
+.profil-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--app-gradient);
+    border: 1px solid var(--bs-border-color);
+    color: var(--bs-body-color);
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.profil-avatar-velik {
+    width: 76px;
+    height: 76px;
+    font-size: 2rem;
+}
+
 /* Dodam tisti gradient glede na temo in pa pod gradietn dodam tisto sivo črto */
 #glavnaNavigacija .offcanvas-header {
     background: var(--app-gradient);

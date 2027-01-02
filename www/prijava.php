@@ -113,7 +113,7 @@
                 <div class="mb-3">
 
                     <label for="prijava" class="form-label">
-                        Uporabniško ime, e-pošta ali geslo.
+                        Uporabniško ime ali e-pošta.
                     </label>
 
                     <input type="text"
@@ -127,16 +127,14 @@
 
                 <div class="mb-3">
 
-                    <label for="geslo" class="form-label">
-                        Geslo
-                    </label>
+                    <label for="geslo" class="form-label">Geslo</label>
 
                     <input type="password"
-                           id="geslo"
-                           name="geslo"
-                           class="form-control"
-                           autocomplete="current-password"
-                           required>
+                        id="geslo"
+                        name="geslo"
+                        class="form-control"
+                        autocomplete="current-password"
+                        required>
 
                 </div>
 
@@ -159,6 +157,6 @@
         </div>
 
     </main>
-
+    <script src="assets/js/geslo.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ if (empty($_SESSION["csrf_token"])) {
 
 // Preverimo povezavo z Googlom in stanje 2FA
 $stmt = $pdo->prepare(
-    "SELECT google_id, email_2fa
+    "SELECT uporabnisko_ime, google_id, email_2fa
      FROM uporabnik
      WHERE id_uporabnik = ?"
 );
@@ -18,6 +18,12 @@ $nastavitve = $stmt->fetch(PDO::FETCH_ASSOC);
 
 $googlePovezan = !empty($nastavitve["google_id"]);
 $ima2FA = !empty($nastavitve["email_2fa"]);
+
+$uporabniskoIme = $nastavitve["uporabnisko_ime"];
+
+// Pridobimo prvo črko uporabniškega imena
+preg_match('/^./u', $uporabniskoIme, $crke);
+$zacetnica = $crke[0] ?? "";
 ?>
 
 <nav class="navbar bg-body border-bottom">
@@ -150,11 +156,31 @@ $ima2FA = !empty($nastavitve["email_2fa"]);
 
                 </div>
 
-                <!-- Odjava -->
-                <form action="odjava.php" method="POST" class="mt-auto">
-
+                <!-- Uporabniški profil -->
+                <div class="mt-auto">
                     <hr>
+                    <a href="profil.php"
+                    class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                        <div class="profil-avatar">
+                            <?= htmlspecialchars($zacetnica) ?>
+                        </div>
 
+                        <div class="flex-grow-1 text-truncate">
+                            <div class="fw-semibold text-truncate">
+                                <?= htmlspecialchars($uporabniskoIme) ?>
+                            </div>
+
+                            <small class="text-body-secondary">
+                                Moj profil
+                            </small>
+                        </div>
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <!-- Odjava -->
+                <form action="odjava.php" method="POST">
+                    <hr>
                     <input type="hidden"
                            name="csrf_token"
                            value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
@@ -164,11 +190,8 @@ $ima2FA = !empty($nastavitve["email_2fa"]);
 
                         <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>
                         Odjava
-
                     </button>
-
                 </form>
-
             </div>
         </div>
     </div>
