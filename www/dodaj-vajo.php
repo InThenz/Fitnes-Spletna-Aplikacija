@@ -34,6 +34,9 @@ $ime = trim($_POST["ime_vaje"] ?? "");
 $skupina = trim($_POST["misicna_skupina"] ?? "");
 $opis = trim($_POST["opis_vaje"] ?? "");
 $tip_vaje = $_POST["tip_vaje"] ?? "moc";
+if ($tip_vaje === "kardio") {
+    $skupina = "Kardio";
+}
 
 // Preverim obvezna polja
 if ($ime === "" || $skupina === "") {

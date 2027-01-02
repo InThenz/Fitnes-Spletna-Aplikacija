@@ -315,7 +315,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                             </select>
                         </div>
 
-                        <div class="mb-3">
+                        <div class="mb-3" id="izbiraSkupine">
                             <label for="misicna_skupina" class="form-label">
                                 Mišična skupina
                             </label>
@@ -975,5 +975,23 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/iskanje.js"></script>
-    <script src="assets/js/grafi.js?v=<?= filemtime(__DIR__ . '/assets/js/grafi.js') ?>"></script></body>
+    <script src="assets/js/grafi.js?v=<?= filemtime(__DIR__ . '/assets/js/grafi.js') ?>"></script>
+
+    <script>
+        const tip = document.getElementById("tip_vaje");
+        const skupina = document.getElementById("misicna_skupina");
+        const okvir = document.getElementById("izbiraSkupine");
+
+        function prikaziSkupino() {
+            const kardio = tip.value === "kardio";
+
+            okvir.hidden = kardio;
+            skupina.disabled = kardio;
+        }
+
+        tip.addEventListener("change", prikaziSkupino);
+        prikaziSkupino();
+</script>                                                     
+
+</body>
 </html>
