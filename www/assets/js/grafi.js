@@ -51,6 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const oznake = {
                 teze: "Teža (kg)",
                 trajanja: "Trajanje (min)",
+                hitrosti: "Hitrost (km/h)",
                 nakloni: "Naklon (%)",
                 kalorije: "Kalorije (kcal)"
             };

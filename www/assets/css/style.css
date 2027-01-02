@@ -708,4 +708,21 @@ To spodaj je glavni okvir menija, torej koliko se odpre, kakšen je border ipd. 
 
     .trening-dejanja .form-control { font-size: 16px; }
     .trening-dejanja .btn-success { width: 100%; }
+
+    /* Kardio meritve v dveh stolpcih */
+    .zgodovina-tabela tbody tr.trening-kardio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trening-kardio .trening-vrednost:nth-child(n+4) {
+        grid-row: 3;
+    }
+
+    .trening-kardio .trening-opis {
+        grid-row: 4;
+    }
+
+    .trening-kardio .trening-dejanja > div {
+        grid-row: 5;
+    }
 }

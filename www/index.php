@@ -375,8 +375,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?php foreach ($vaje as $vaja): ?> <!-- zanka gre skozi vsako vajo ki sem jo pridobil iz baze na začetku. -->
                     <?php
                         $stmtZapisi = $pdo->prepare( //pridobim podatke vsake vaje da lahko dam v zgodovino
-                        "SELECT id_zapis, datum, teza_kg, trajanje_min, naklon_pct, kcal, opis
-                        FROM zapis_vaje
+                        "SELECT id_zapis, datum, teza_kg, trajanje_min, naklon_pct, hitrost_kmh, kcal, opis                        FROM zapis_vaje
                         WHERE id_uporabnik = ? AND id_vaja = ?
                         ORDER BY datum DESC, id_zapis DESC"
                     );
@@ -586,6 +585,21 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                                 required>
                                         </div>
 
+                                        <!-- Hitrost -->
+                                        <div class="mb-3">
+                                            <label for="hitrost<?= (int)$vaja['id_vaja'] ?>" class="form-label">
+                                                Hitrost (km/h) – neobvezno
+                                            </label>
+
+                                            <input type="number"
+                                                id="hitrost<?= (int)$vaja['id_vaja'] ?>"
+                                                name="hitrost_kmh"
+                                                class="form-control"
+                                                min="0"
+                                                max="999.99"
+                                                step="0.01">
+                                        </div>
+
                                         <!-- Naklon -->
                                         <div class="mb-3">
                                             <label for="naklon<?= (int)$vaja['id_vaja'] ?>" class="form-label">
@@ -714,6 +728,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                                             <?php if ($vaja["tip_vaje"] === "kardio"): ?>
 
                                                                 <th>Trajanje (min)</th>
+                                                                <th>Hitrost (km/h)</th>
                                                                 <th>Naklon (%)</th>
                                                                 <th>Kcal</th>
 
@@ -730,7 +745,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
 
                                                     <tbody>
                                                         <?php foreach ($zgodovina as $zapis): ?>
-                                                            <tr>
+                                                            <tr class="<?= $vaja["tip_vaje"] === "kardio" ? "trening-kardio" : "" ?>">
                                                                 <!-- Datum -->
                                                                 <td class="trening-datum">
                                                                     <?= date("d. m. Y", strtotime($zapis["datum"])) ?>
@@ -741,6 +756,16 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                                                     <td class="trening-vrednost">
                                                                         <?= htmlspecialchars($zapis["trajanje_min"] ?? "–") ?> min
                                                                         <small class="trening-oznaka">Trajanje</small>
+                                                                    </td>
+
+                                                                    <td class="trening-vrednost">
+                                                                        <?= htmlspecialchars($zapis["hitrost_kmh"] ?? "–") ?>
+
+                                                                        <?php if ($zapis["hitrost_kmh"] !== null): ?>
+                                                                            <span class="d-md-none">km/h</span>
+                                                                        <?php endif; ?>
+
+                                                                        <small class="trening-oznaka">Hitrost</small>
                                                                     </td>
 
                                                                     <td class="trening-vrednost">
@@ -830,6 +855,21 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                                                             value="<?= htmlspecialchars($zapis['trajanje_min'] ?? '') ?>"
                                                                             required>
 
+                                                                            <!-- Hitrost -->
+                                                                            <label class="form-label"
+                                                                                for="hitrostZapis<?= (int)$zapis['id_zapis'] ?>">
+                                                                                Hitrost (km/h) – neobvezno
+                                                                            </label>
+
+                                                                            <input type="number"
+                                                                                id="hitrostZapis<?= (int)$zapis['id_zapis'] ?>"
+                                                                                name="hitrost_kmh"
+                                                                                class="form-control mb-2"
+                                                                                min="0"
+                                                                                max="999.99"
+                                                                                step="0.01"
+                                                                                value="<?= htmlspecialchars($zapis['hitrost_kmh'] ?? '') ?>">
+                                                                                
                                                                         <!-- Naklon -->
                                                                         <label class="form-label"
                                                                             for="naklon<?= (int)$zapis['id_zapis'] ?>">
@@ -942,6 +982,7 @@ $zadnjiTrening = $stmt->fetch(PDO::FETCH_ASSOC);
                                                                 class="form-select graf-meritev mb-3">
 
                                                             <option value="trajanja">Trajanje (min)</option>
+                                                            <option value="hitrosti">Hitrost (km/h)</option>
                                                             <option value="nakloni">Naklon (%)</option>
                                                             <option value="kalorije">Kalorije (kcal)</option>
 

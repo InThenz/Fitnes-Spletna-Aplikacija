@@ -13,7 +13,9 @@ $id_uporabnik = (int)$_SESSION["id_uporabnik"];
 
 // Pridobimo zgodovino treningov uporabnika
 $stmt = $pdo->prepare("
-    SELECT v.id_vaja,v.ime_vaje, z.datum, z.teza_kg, z.opis
+    SELECT v.id_vaja, v.ime_vaje, v.tip_vaje,
+           z.datum, z.teza_kg, z.trajanje_min,
+           z.naklon_pct, z.hitrost_kmh, z.kcal, z.opis
     FROM zapis_vaje z
     JOIN vaja v ON z.id_vaja = v.id_vaja
     WHERE z.id_uporabnik = ?
@@ -24,18 +26,21 @@ $stmt = $pdo->prepare("
 $stmt->execute([$id_uporabnik, $id_uporabnik]);
 $treningi = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+
 // Statistika posameznih vaj
 $stmt = $pdo->prepare("
     SELECT
         v.ime_vaje,
+        v.tip_vaje,
         COUNT(z.id_zapis) AS stevilo_treningov,
-        MAX(z.teza_kg) AS najvecja_teza
+        MAX(z.teza_kg) AS najvecja_teza,
+        MAX(z.hitrost_kmh) AS najvecja_hitrost
     FROM vaja v
     LEFT JOIN zapis_vaje z
         ON z.id_vaja = v.id_vaja
         AND z.id_uporabnik = v.id_uporabnik
     WHERE v.id_uporabnik = ?
-    GROUP BY v.id_vaja, v.ime_vaje
+    GROUP BY v.id_vaja, v.ime_vaje, v.tip_vaje
     ORDER BY v.ime_vaje
 ");
 
@@ -46,21 +51,21 @@ $steviloTreningov = count($treningi);
 $steviloVaj = count($vaje);
 
 
-function ustvariGraf(array $zapisi): string
+function ustvariGraf(array $zapisi, string $enota): string
 {
     // Prikažemo zadnjih 8 zapisov
     $zapisi = array_slice($zapisi, -8);
 
-    $teze = array_column($zapisi, "teza");
-    $min = max(0, min($teze) - 5);
-    $max = max($teze) + 5;
+    $vrednosti = array_column($zapisi, "vrednost");
+    $min = max(0, min($vrednosti) - 5);
+    $max = max($vrednosti) + 5;
 
     $tocke = [];
     $oznake = "";
 
     foreach ($zapisi as $i => $zapis) {
         $x = 50 + $i * 600 / (count($zapisi) - 1);
-        $y = 175 - ($zapis["teza"] - $min) * 140 / ($max - $min);
+        $y = 175 - ($zapis["vrednost"] - $min) * 140 / ($max - $min);
 
         $tocke[] = sprintf("%.1F,%.1F", $x, $y);
 
@@ -72,8 +77,10 @@ function ustvariGraf(array $zapisi): string
         );
 
         $oznake .= sprintf(
-            '<text x="%.1F" y="%.1F" text-anchor="middle" font-size="12">%.1F kg</text>',
-            $x, $y - 10, $zapis["teza"]
+            '<text x="%.1F" y="%.1F" text-anchor="middle" font-size="12">%s %s</text>',
+            $x, $y - 10,
+            number_format($zapis["vrednost"], $enota === "kg" ? 1 : 2, ",", "."),
+            $enota
         );
 
         $oznake .= sprintf(
@@ -98,12 +105,22 @@ $grafi = [];
 
 // Zapise uredimo kronološko in združimo po vajah
 foreach (array_reverse($treningi) as $trening) {
+
     $id = $trening["id_vaja"];
+    $kardio = $trening["tip_vaje"] === "kardio";
+
+    $vrednost = $kardio
+        ? $trening["hitrost_kmh"]
+        : $trening["teza_kg"];
+
+    if ($vrednost === null) continue;
 
     $grafi[$id]["ime"] = $trening["ime_vaje"];
+    $grafi[$id]["enota"] = $kardio ? "km/h" : "kg";
+
     $grafi[$id]["zapisi"][] = [
         "datum" => $trening["datum"],
-        "teza" => (float)$trening["teza_kg"]
+        "vrednost" => (float)$vrednost
     ];
 }
 
@@ -204,7 +221,7 @@ ob_start();
             <tr>
                 <th>Vaja</th>
                 <th>Število treningov</th>
-                <th>Največja teža</th>
+                <th>Največja teža / Hitrost</th>
             </tr>
         </thead>
 
@@ -220,8 +237,16 @@ ob_start();
                     </td>
 
                     <td>
-                        <?php if ($vaja["najvecja_teza"] !== null): ?>
-                            <?= number_format((float)$vaja["najvecja_teza"], 1, ",", ".") ?> kg
+                        <?php
+                            $kardio = $vaja["tip_vaje"] === "kardio";
+                            $vrednost = $kardio
+                                ? $vaja["najvecja_hitrost"]
+                                : $vaja["najvecja_teza"];
+                        ?>
+
+                        <?php if ($vrednost !== null): ?>
+                            <?= number_format((float)$vrednost, $kardio ? 2 : 1, ",", ".") ?>
+                            <?= $kardio ? "km/h" : "kg" ?>
                         <?php else: ?>
                             Ni podatkov
                         <?php endif; ?>
@@ -244,12 +269,9 @@ ob_start();
             <?= htmlspecialchars($graf["ime"], ENT_QUOTES, "UTF-8") ?>
         </h3>
 
-        <img
-            src="<?= ustvariGraf($graf["zapisi"]) ?>"
-            width="650"
-            alt="Graf napredka"
-        >
-
+        <img src="<?= ustvariGraf($graf["zapisi"], $graf["enota"]) ?>"
+        width="650"
+        alt="Graf napredka">
     </div>
 
 <?php endforeach; ?>
@@ -266,7 +288,7 @@ ob_start();
                 <tr>
                     <th>Datum</th>
                     <th>Vaja</th>
-                    <th>Teža</th>
+                    <th>Meritve</th>
                     <th>Opis</th>
                 </tr>
             </thead>
@@ -283,7 +305,18 @@ ob_start();
                         </td>
 
                         <td>
-                            <?= number_format((float)$trening["teza_kg"], 1, ",", ".") ?> kg
+                            <?php if ($trening["tip_vaje"] === "kardio"): ?>
+
+                                Trajanje: <?= htmlspecialchars($trening["trajanje_min"] ?? "–") ?> min<br>
+                                Naklon: <?= htmlspecialchars($trening["naklon_pct"] ?? "–") ?> %<br>
+                                Hitrost: <?= htmlspecialchars($trening["hitrost_kmh"] ?? "–") ?> km/h<br>
+                                Kalorije: <?= htmlspecialchars($trening["kcal"] ?? "–") ?> kcal
+
+                            <?php else: ?>
+
+                                <?= number_format((float)$trening["teza_kg"], 1, ",", ".") ?> kg
+
+                            <?php endif; ?>
                         </td>
 
                         <td>

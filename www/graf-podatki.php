@@ -34,7 +34,7 @@ if (!$stmt->fetchColumn()) {
 
 // Pridobimo podatke za graf
 $stmt = $pdo->prepare(
-    "SELECT datum, teza_kg, trajanje_min, naklon_pct, kcal
+    "SELECT datum, teza_kg, trajanje_min, naklon_pct, hitrost_kmh, kcal
      FROM zapis_vaje
      WHERE id_vaja = ? AND id_uporabnik = ?
      ORDER BY datum ASC, id_zapis ASC"
@@ -49,5 +49,6 @@ echo json_encode([
     "teze" => array_column($zapisi, "teza_kg"),
     "trajanja" => array_column($zapisi, "trajanje_min"),
     "nakloni" => array_column($zapisi, "naklon_pct"),
-    "kalorije" => array_column($zapisi, "kcal")
+    "kalorije" => array_column($zapisi, "kcal"),
+    "hitrosti" => array_column($zapisi, "hitrost_kmh")
 ], JSON_UNESCAPED_UNICODE);

@@ -82,11 +82,13 @@ $teza = null;
 $trajanje = null;
 $naklon = null;
 $kcal = null;
+$hitrost = null;
 
 // Kardio trening
 if ($tip_vaje === "kardio") {
 
     $trajanje = $_POST["trajanje_min"] ?? "";
+    $hitrost = $_POST["hitrost_kmh"] ?? "";
     $naklon = $_POST["naklon_pct"] ?? "";
     $kcal = $_POST["kcal"] ?? "";
 
@@ -96,6 +98,13 @@ if ($tip_vaje === "kardio") {
         $trajanje > 1440) {
 
         exit("Vnesi veljavno trajanje.");
+    }
+
+    // Hitrost je neobvezna
+    if ($hitrost === "") {
+        $hitrost = null;
+    } elseif (!is_numeric($hitrost) || $hitrost < 0 || $hitrost > 999.99) {
+        exit("Vnesi veljavno hitrost.");
     }
 
     // Naklon je neobvezen
@@ -137,6 +146,7 @@ $sql = "UPDATE zapis_vaje
             teza_kg = ?,
             trajanje_min = ?,
             naklon_pct = ?,
+            hitrost_kmh = ?,
             kcal = ?,
             opis = ?
         WHERE id_zapis = ?
@@ -150,6 +160,7 @@ $stmt->execute([
     $teza,
     $trajanje,
     $naklon,
+    $hitrost,
     $kcal,
     $opis,
     $id_zapis,

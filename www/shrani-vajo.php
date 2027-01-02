@@ -55,6 +55,7 @@ $teza = null;
 $trajanje = null;
 $naklon = null;
 $kcal = null;
+$hitrost = null;
 
 // Trening moči
 if ($tip_vaje === "moc") {
@@ -74,10 +75,19 @@ if ($tip_vaje === "moc") {
     );
 
     $naklon = $_POST["naklon_pct"] ?? "";
+    $hitrost = $_POST["hitrost_kmh"] ?? "";
     $kcal = $_POST["kcal"] ?? "";
+    
 
     if ($trajanje === false || $trajanje <= 0) {
         exit("Vnesi veljavno trajanje.");
+    }
+
+        // Hitrost je neobvezna
+    if ($hitrost === "") {
+        $hitrost = null;
+    } elseif (!is_numeric($hitrost) || $hitrost < 0 || $hitrost > 999.99) {
+        exit("Vnesi veljavno hitrost.");
     }
 
     // Naklon je neobvezen
@@ -86,6 +96,7 @@ if ($tip_vaje === "moc") {
     } elseif (!is_numeric($naklon) || $naklon < 0 || $naklon > 100) {
         exit("Vnesi veljaven naklon.");
     }
+    
 
     // Kalorije so neobvezne
     if ($kcal === "") {
@@ -105,8 +116,8 @@ if ($tip_vaje === "moc") {
 // Shranimo trening
 $sql = "INSERT INTO zapis_vaje
         (id_uporabnik, id_vaja, datum, teza_kg,
-         trajanje_min, naklon_pct, kcal, opis)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+         trajanje_min, naklon_pct, hitrost_kmh, kcal, opis)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = $pdo->prepare($sql);
 
@@ -117,6 +128,7 @@ $stmt->execute([
     $teza,
     $trajanje,
     $naklon,
+    $hitrost,
     $kcal,
     $opis
 ]);
